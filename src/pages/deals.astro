@@ -161,21 +161,43 @@ const onlineCount = DEALS.filter((d) => d.channel === 'online').length;
         </article>
       ))}
     </div>
+
+    <div
+      id="deals-empty-state"
+      class="mt-6 hidden flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-blue-300 bg-blue-50/70 p-6 sm:flex-row sm:items-center"
+    >
+      <div>
+        <h2 class="text-base font-bold text-slate-900">No active local shop deals posted yet</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Own a shop, restaurant, clinic, or hardware store in Adilabad? Post a genuine offer for free — manually verified before publishing.
+        </p>
+      </div>
+      <a href="/submit/?type=deal" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-800">
+        + Post a Deal
+      </a>
+    </div>
   </section>
 
   <script is:inline>
     (() => {
       const tabs = Array.from(document.querySelectorAll('.channel-tab-btn'));
       const cards = Array.from(document.querySelectorAll('[data-deal-card]'));
+      const empty = document.getElementById('deals-empty-state');
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const target = tab.getAttribute('data-channel-tab') || 'all';
           tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          let visible = 0;
           cards.forEach((card) => {
             const match = target === 'all' || card.getAttribute('data-channel') === target;
             card.classList.toggle('hidden', !match);
+            if (match) visible += 1;
           });
+          if (empty) {
+            empty.classList.toggle('hidden', visible > 0);
+            empty.classList.toggle('flex', visible === 0);
+          }
         });
       });
     })();

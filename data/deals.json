@@ -1,54 +1,6 @@
 [
   {
     "id": "dl-01",
-    "channel": "local",
-    "title": "Monthly Ration Saver Pack — 25kg Sona Masoori + 5L Oil",
-    "store": "Sample Kirana Store (Verification Pending)",
-    "category": "Groceries",
-    "area": "Gunj Road",
-    "discountBadge": "SAMPLE DEAL",
-    "originalPrice": "Standard MRP",
-    "offerPrice": "Store Claim Pending",
-    "expiryDate": "2027-01-31",
-    "description": "Example local grocery combo offer slot. Merchants in Gunj Road can claim this listing to publish real pricing and verified contact details.",
-    "whatsapp": "",
-    "phone": "",
-    "claimCode": "LOCALDEAL"
-  },
-  {
-    "id": "dl-02",
-    "channel": "local",
-    "title": "Preventive Dental Checkup + Digital X-Ray + Scaling",
-    "store": "Sample Dental Clinic (Verification Pending)",
-    "category": "Healthcare",
-    "area": "Vinayak Chowk",
-    "discountBadge": "SAMPLE DEAL",
-    "originalPrice": "Standard Fee",
-    "offerPrice": "Claim to Publish",
-    "expiryDate": "2027-01-15",
-    "description": "Example clinic health package slot. Local clinics near Vinayak Chowk can submit live packages via /submit/?type=deal.",
-    "whatsapp": "",
-    "phone": "",
-    "claimCode": "HEALTHDEAL"
-  },
-  {
-    "id": "dl-03",
-    "channel": "local",
-    "title": "Bulk Cement & TMT Steel Site Delivery Discount",
-    "store": "Sample Hardware Dealer (Verification Pending)",
-    "category": "Hardware",
-    "area": "Bangariguda",
-    "discountBadge": "SAMPLE DEAL",
-    "originalPrice": "Standard MRP",
-    "offerPrice": "Claim to Publish",
-    "expiryDate": "2027-02-15",
-    "description": "Example bulk building-material offer slot along the Bangariguda corridor. Claim to replace with live wholesale pricing.",
-    "whatsapp": "",
-    "phone": "",
-    "claimCode": "BUILDDEAL"
-  },
-  {
-    "id": "dl-04",
     "channel": "online",
     "title": "LED Emergency Inverter Bulb (9W, 4-Hr Backup) — Pack of 2",
     "store": "Amazon India",
@@ -63,7 +15,7 @@
     "claimCode": "NO CODE NEEDED"
   },
   {
-    "id": "dl-05",
+    "id": "dl-02",
     "channel": "online",
     "title": "Digital BP Monitor + Pulse Oximeter Health Combo",
     "store": "Flipkart",

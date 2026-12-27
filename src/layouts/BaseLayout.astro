@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { AREAS, CATEGORIES, SITE_CONFIG } from '../lib/directory';
+import { AREAS, CATEGORIES, NEWS_TICKER, SITE_CONFIG } from '../lib/directory';
 
 interface Props {
   title: string;
@@ -219,6 +219,35 @@ const quickNavItems = [
         </nav>
       </div>
 
+      <!-- Auto-updating CSS horizontal scrolling ticker bar -->
+      <div class="border-t border-blue-100 bg-blue-50/90" role="region" aria-label="Live Adilabad updates ticker">
+        <div class="mx-auto flex max-w-6xl items-center gap-2.5 px-4 py-1.5 sm:px-6">
+          <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-700 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300" aria-hidden="true"></span>
+            Live Updates
+          </span>
+          <div id="news-ticker-viewport" class="ticker-viewport min-w-0 flex-1">
+            <div class="ticker-track items-center gap-6">
+              {[...NEWS_TICKER, ...NEWS_TICKER].map((item, idx) => (
+                <a
+                  href={item.url}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-hidden={idx >= NEWS_TICKER.length ? 'true' : undefined}
+                  tabindex={idx >= NEWS_TICKER.length ? -1 : undefined}
+                  class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-slate-800 transition hover:text-blue-700"
+                >
+                  <span class="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-blue-700 border border-blue-200">
+                    {item.tag}
+                  </span>
+                  <span>{item.text}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <nav
         id="mobile-menu"
         class="hidden border-t border-slate-200 bg-white px-4 pb-5 pt-3 lg:hidden"
@@ -401,6 +430,26 @@ const quickNavItems = [
           iconClose.classList.toggle('hidden', isOpen);
           toggle.setAttribute('aria-expanded', String(!isOpen));
         });
+
+        const ticker = document.getElementById('news-ticker-viewport');
+        if (ticker) {
+          let resumeTimer;
+          ticker.addEventListener(
+            'touchstart',
+            () => {
+              clearTimeout(resumeTimer);
+              ticker.classList.add('is-paused');
+            },
+            { passive: true },
+          );
+          ticker.addEventListener(
+            'touchend',
+            () => {
+              resumeTimer = setTimeout(() => ticker.classList.remove('is-paused'), 1800);
+            },
+            { passive: true },
+          );
+        }
       })();
     </script>
   </body>

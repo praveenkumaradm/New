@@ -2,7 +2,20 @@ import rawDeals from '../../data/deals.json';
 import rawEmergency from '../../data/emergency.json';
 import rawJobs from '../../data/jobs.json';
 import rawListings from '../../data/listings.json';
+import rawNewsTicker from '../../data/news-ticker.json';
 import rawTourism from '../../data/tourism.json';
+
+export interface NewsTickerItem {
+  id: string;
+  tag: string;
+  text: string;
+  url: string;
+  external?: boolean;
+  pinned?: boolean;
+  date?: string;
+}
+
+export const NEWS_TICKER: NewsTickerItem[] = rawNewsTicker as NewsTickerItem[];
 
 export interface BusinessListing {
   id: string;
