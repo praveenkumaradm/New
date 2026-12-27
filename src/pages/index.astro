@@ -292,22 +292,22 @@ const websiteJsonLd = {
     </div>
   </section>
 
-  <!-- Featured Verified Businesses (Single column on phones) -->
+  <!-- Featured Local Listings (Single column on phones, 2 col desktop) -->
   <section id="verified" class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-14" aria-labelledby="verified-heading">
     <div>
       <span class="text-xs font-bold uppercase tracking-wider text-blue-700">
-        Direct Call &amp; WhatsApp
+        Direct Listings · Zero Fake Numbers
       </span>
       <h2 id="verified-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-        Featured Verified Listings
+        Featured Local Listings
       </h2>
       <p class="mt-1 text-sm text-slate-600 sm:text-base">
-        Confirmed local addresses, zero-brokerage direct rentals, airport cabs, and town essentials.
+        Sample local slots awaiting owner verification. Phone and WhatsApp buttons appear only after real numbers are verified.
       </p>
     </div>
 
     <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-      {verifiedListings.slice(0, 8).map((listing) => (
+      {LISTINGS.slice(0, 6).map((listing) => (
         <ListingCard listing={listing} />
       ))}
     </div>

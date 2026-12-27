@@ -1,35 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {
-  EMERGENCY_CONTACTS,
-  SITE_CONFIG,
-  formatTelHref,
-  getEncodedDeskNumber,
-} from '../lib/directory';
+import { EMERGENCY_CONTACTS, formatTelHref } from '../lib/directory';
 
-const groups = [
-  'Ambulances & SOS',
-  'RIMS & Hospitals',
-  'Blood Banks',
-  '24/7 Pharmacies',
-] as const;
+const groups = Array.from(new Set(EMERGENCY_CONTACTS.map((c) => c.group)));
 
 const quickDial = [
-  { label: 'Ambulance', number: '108', sub: 'EMRI Toll-Free' },
   { label: 'All Emergency', number: '112', sub: 'Police · Fire · Med' },
-  { label: 'Police', number: '100', sub: 'Control Room' },
+  { label: 'Ambulance', number: '108', sub: 'EMRI Toll-Free' },
   { label: 'Fire & Rescue', number: '101', sub: '24/7 Dispatch' },
+  { label: 'Cyber Fraud', number: '1930', sub: 'UPI / Scam Helpline' },
 ];
-
-const encodedDesk = getEncodedDeskNumber();
 ---
 
 <BaseLayout
-  title="24/7 Emergency SOS, RIMS Adilabad, Blood Banks & Ambulances | AdilabadHub.in"
-  description="One-tap call directory for Adilabad 24/7 emergencies: 108 ambulance, 112 helpline, RIMS Adilabad casualty, blood banks, private ambulances, and 24/7 pharmacies."
+  title="24/7 Official Emergency Helplines, RIMS Adilabad & District Control | AdilabadHub.in"
+  description="Verified official Adilabad emergency helplines: 112 national emergency, 108 ambulance, 101 fire, RIMS Adilabad switchboard (08732220521 / 08732220524), Collectorate toll-free, Police control room, and 1930 cybercrime."
   canonicalPath="/emergency/"
 >
-  <!-- Emergency SOS Header -->
   <section class="border-b border-red-200 bg-gradient-to-b from-red-50 via-white to-white">
     <div class="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-11">
       <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-red-700">
@@ -44,13 +31,13 @@ const encodedDesk = getEncodedDeskNumber();
         <div class="max-w-3xl">
           <p class="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-700">
             <span class="h-2 w-2 rounded-full bg-red-600" aria-hidden="true"></span>
-            24/7 Emergency SOS · Adilabad
+            Verified Official Numbers Only · Adilabad
           </p>
           <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Emergency Helplines, RIMS &amp; Blood Banks
+            Official Emergency Helplines &amp; RIMS Adilabad
           </h1>
           <p class="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
-            Tap any button below to dial immediately. For life-threatening emergencies, always call <strong>108</strong> or <strong>112</strong> first.
+            Every phone number on this page is a verified official government, hospital, or district helpline. Tap any button below to dial directly.
           </p>
         </div>
 
@@ -62,7 +49,6 @@ const encodedDesk = getEncodedDeskNumber();
         </a>
       </div>
 
-      <!-- One-tap toll-free strip -->
       <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {quickDial.map((item) => (
           <a
@@ -76,28 +62,9 @@ const encodedDesk = getEncodedDeskNumber();
           </a>
         ))}
       </div>
-
-      <!-- Group jump links -->
-      <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-        {groups.map((group) => (
-          <a
-            href={`#${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-            class="rounded-full border border-red-200 bg-white px-3 py-1.5 text-red-800 transition hover:bg-red-50"
-          >
-            {group}
-          </a>
-        ))}
-        <a
-          href="#blood-request"
-          class="rounded-full bg-blue-700 px-3 py-1.5 text-white transition hover:bg-blue-800"
-        >
-          Quick Blood Alert Form
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- Emergency Directory Groups -->
   <div class="mx-auto max-w-6xl space-y-12 px-4 pt-10 sm:px-6">
     {groups.map((group) => {
       const items = EMERGENCY_CONTACTS.filter((c) => c.group === group);
@@ -123,7 +90,7 @@ const encodedDesk = getEncodedDeskNumber();
                       )}
                       {contact.official && (
                         <span class="rounded-full bg-blue-700 px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                          Official Toll-Free
+                          Official Helpline
                         </span>
                       )}
                     </div>
@@ -137,15 +104,22 @@ const encodedDesk = getEncodedDeskNumber();
                 </div>
 
                 <div class="mt-5 space-y-2">
-                  <a
-                    href={formatTelHref(contact.phone)}
-                    class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-red-700 active:scale-[0.99]"
-                  >
-                    <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z" clip-rule="evenodd" />
-                    </svg>
-                    Call {contact.phone}
-                  </a>
+                  <div class={contact.secondaryPhone ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : ''}>
+                    <a
+                      href={formatTelHref(contact.phone)}
+                      class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-red-700 active:scale-[0.99]"
+                    >
+                      Call {contact.phone}
+                    </a>
+                    {contact.secondaryPhone && (
+                      <a
+                        href={formatTelHref(contact.secondaryPhone)}
+                        class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-100 active:scale-[0.99]"
+                      >
+                        Call {contact.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
                   <div class="text-right">
                     <a
                       href={`/update-or-remove-listing/?listing=${encodeURIComponent(`${contact.name} (${contact.id})`)}`}
@@ -162,169 +136,86 @@ const encodedDesk = getEncodedDeskNumber();
       );
     })}
 
-    <!-- Quick Blood Alert Form (anti-scraping dynamic JS wa.me link) -->
+    <!-- Clean Blood Request Form (No JSON preview box, hidden desk number) -->
     <section id="blood-request" class="rounded-3xl border border-red-200 bg-red-50/60 p-5 sm:p-8" aria-labelledby="blood-heading">
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <p class="text-xs font-bold uppercase tracking-wider text-red-700">
-            Moderation Desk: {SITE_CONFIG.submissionDisplayPhone}
-          </p>
-          <h2 id="blood-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Request Blood / Emergency Help
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-slate-700">
-            Formats a clean urgent WhatsApp alert for our moderation team to verify and publish immediately.
-          </p>
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-red-700">
+          Community Blood &amp; Emergency Alert
+        </p>
+        <h2 id="blood-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Request Blood / Emergency Help
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+          Submit urgent blood needs or verified 24/7 ambulance/pharmacy additions for rapid manual review and publishing.
+        </p>
 
-          <form id="blood-form" class="mt-5 space-y-4" data-desk-token={encodedDesk}>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label for="em-patient" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Patient Name *</label>
-                <input id="em-patient" type="text" required placeholder="Patient full name" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
-              </div>
-              <div>
-                <label for="em-group" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Blood Group / Need *</label>
-                <select id="em-group" required class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
-                  <option value="O+">O+ (Positive)</option>
-                  <option value="O-">O- (Negative)</option>
-                  <option value="A+">A+ (Positive)</option>
-                  <option value="A-">A- (Negative)</option>
-                  <option value="B+">B+ (Positive)</option>
-                  <option value="B-">B- (Negative)</option>
-                  <option value="AB+">AB+ (Positive)</option>
-                  <option value="AB-">AB- (Negative)</option>
-                  <option value="Platelets / SDP">Platelets / SDP</option>
-                  <option value="Other Emergency Help">Other Emergency Help</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label for="em-units" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Units Needed *</label>
-                <input id="em-units" type="text" required value="1 Unit" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
-              </div>
-              <div>
-                <label for="em-urgency" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Urgency *</label>
-                <select id="em-urgency" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
-                  <option value="IMMEDIATE (Within 2 hours)">IMMEDIATE (Within 2 hours)</option>
-                  <option value="Urgent (Today)">Urgent (Today)</option>
-                  <option value="Scheduled Surgery (Within 24–48 hrs)">Scheduled Surgery (24–48 hrs)</option>
-                </select>
-              </div>
-            </div>
-
+        <form id="blood-form" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="em-hospital" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Hospital &amp; Ward / Location *</label>
-              <input id="em-hospital" type="text" required placeholder="e.g., RIMS Adilabad, Casualty / ICU Bed 4" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+              <label for="em-patient" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Patient Name *</label>
+              <input id="em-patient" type="text" required placeholder="Patient full name" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
             </div>
-
             <div>
-              <label for="em-phone" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Attendant Mobile Number *</label>
-              <input id="em-phone" type="tel" required inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+              <label for="em-group" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Blood Group / Need *</label>
+              <select id="em-group" required class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="Platelets / SDP">Platelets / SDP</option>
+                <option value="Other Emergency Help">Other Emergency Help</option>
+              </select>
             </div>
-
-            <button
-              type="submit"
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-red-700"
-            >
-              Send Emergency Alert on WhatsApp
-            </button>
-          </form>
-        </div>
-
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl border border-red-200 bg-white p-5">
-            <h3 class="text-sm font-bold text-slate-900">Formatted WhatsApp Alert Preview</h3>
-            <pre
-              id="blood-preview"
-              class="mt-3 whitespace-pre-wrap break-words rounded-xl border border-red-100 bg-red-50/50 p-3.5 font-mono text-[11px] leading-relaxed text-slate-800"
-            ></pre>
-            <div class="mt-4 flex flex-col gap-2">
-              <button
-                id="blood-wa-btn"
-                type="button"
-                class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#16a34a] px-4 py-2 text-xs font-bold text-white hover:bg-green-700"
-              >
-                Open WhatsApp ({SITE_CONFIG.submissionDisplayPhone})
-              </button>
-              <button
-                id="blood-copy-btn"
-                type="button"
-                class="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-blue-50"
-              >
-                Copy Alert to Share in Groups
-              </button>
-            </div>
-            <p class="mt-3 text-[11px] leading-relaxed text-slate-500">
-              Safety reminder: Never pay money for blood donations. Voluntary blood donation is free and regulated.
-            </p>
           </div>
-        </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="em-units" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Units Needed *</label>
+              <input id="em-units" type="text" required value="1 Unit" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+            </div>
+            <div>
+              <label for="em-urgency" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Urgency *</label>
+              <select id="em-urgency" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
+                <option value="IMMEDIATE (Within 2 hours)">IMMEDIATE (Within 2 hours)</option>
+                <option value="Urgent (Today)">Urgent (Today)</option>
+                <option value="Scheduled Surgery (Within 24–48 hrs)">Scheduled Surgery (24–48 hrs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="em-hospital" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Hospital &amp; Ward in Adilabad *</label>
+            <input id="em-hospital" type="text" required placeholder="e.g., RIMS Adilabad, Casualty / ICU Ward" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+          </div>
+
+          <div>
+            <label for="em-phone" class="block text-xs font-bold uppercase tracking-wide text-slate-900">Attendant Mobile Number *</label>
+            <input id="em-phone" type="tel" required inputmode="tel" placeholder="10-digit attendant number" class="mt-1 block h-11 w-full rounded-xl border border-red-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-green-700"
+          >
+            Send Submission via WhatsApp
+          </button>
+        </form>
+
+        <p class="mt-4 text-xs text-slate-600">
+          Voluntary blood donation is free and regulated. Never pay money for blood donors.
+        </p>
       </div>
     </section>
-
-    <p class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950 sm:text-sm">
-      <strong>Data Note:</strong> National toll-free codes (<strong>108, 112, 100, 101</strong>) are official emergency numbers. Sample placeholder lines (<code class="rounded bg-white px-1 py-0.5">+91 90000 20xxx</code>) in <code class="rounded bg-white px-1 py-0.5">data/emergency.json</code> should be replaced with verified live switchboards before publishing live.
-    </p>
   </div>
 
   <script is:inline>
     (() => {
       const form = document.getElementById('blood-form');
-      const patient = document.getElementById('em-patient');
-      const group = document.getElementById('em-group');
-      const units = document.getElementById('em-units');
-      const urgency = document.getElementById('em-urgency');
-      const hospital = document.getElementById('em-hospital');
-      const phone = document.getElementById('em-phone');
-      const preview = document.getElementById('blood-preview');
-      const waBtn = document.getElementById('blood-wa-btn');
-      const copyBtn = document.getElementById('blood-copy-btn');
-      if (!form || !preview) return;
-
-      const deskDigits = () => atob(form.getAttribute('data-desk-token') || '');
-      const today = new Date().toISOString().split('T')[0];
-
-      const buildAlert = () => {
-        const obj = {
-          id: 'em-urgent',
-          name: `URGENT Blood (${group?.value || 'O+'}) — ${(hospital?.value || '').trim() || 'Adilabad'}`,
-          group: 'Blood Banks',
-          area: (hospital?.value || '').trim() || 'Adilabad',
-          phone: (phone?.value || '').trim() || '',
-          hours: `${urgency?.value || 'URGENT'} · ${(units?.value || '').trim() || '1 Unit'}`,
-          address: (hospital?.value || '').trim() || '',
-          note: `Patient: ${(patient?.value || '').trim() || 'TBD'}`,
-          official: false,
-          verifiedAt: today,
-        };
-        return [
-          'EMERGENCY BLOOD / HELP REQUEST — AdilabadHub.in',
-          `Urgency: ${urgency?.value || 'Urgent'}`,
-          `Blood Group / Need: ${group?.value || 'O+'}`,
-          `Units Needed: ${(units?.value || '').trim() || '1 Unit'}`,
-          `Patient Name: ${(patient?.value || '').trim() || '[Patient Name]'}`,
-          `Hospital / Location: ${(hospital?.value || '').trim() || '[Hospital & Ward]'}`,
-          `Attendant Contact: ${(phone?.value || '').trim() || '[Phone Number]'}`,
-          '',
-          'Ready-to-paste JSON for data/emergency.json:',
-          JSON.stringify(obj, null, 2),
-        ].join('\n');
-      };
-
-      const sync = () => {
-        preview.textContent = buildAlert();
-      };
-
-      [patient, group, units, urgency, hospital, phone].forEach((el) => {
-        el?.addEventListener('input', sync);
-        el?.addEventListener('change', sync);
-      });
-
-      const openWa = () => {
-        window.open(`https://wa.me/${deskDigits()}?text=${encodeURIComponent(buildAlert())}`, '_blank', 'noopener,noreferrer');
-      };
+      if (!form) return;
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -332,22 +223,34 @@ const encodedDesk = getEncodedDeskNumber();
           form.reportValidity();
           return;
         }
-        openWa();
+        const val = (id) => (document.getElementById(id)?.value || '').trim();
+        const today = new Date().toISOString().split('T')[0];
+        const obj = {
+          id: 'em-urgent',
+          name: `URGENT Blood (${val('em-group')}) — ${val('em-hospital')}`,
+          group: 'RIMS Adilabad & District Control',
+          area: val('em-hospital'),
+          phone: val('em-phone'),
+          hours: `${val('em-urgency')} · ${val('em-units')}`,
+          address: val('em-hospital'),
+          note: `Patient: ${val('em-patient')}`,
+          official: false,
+          verifiedAt: today,
+        };
+        const msg = [
+          'EMERGENCY BLOOD / HELP REQUEST — AdilabadHub.in',
+          `Urgency: ${val('em-urgency')}`,
+          `Blood Group: ${val('em-group')}`,
+          `Units: ${val('em-units')}`,
+          `Patient: ${val('em-patient')}`,
+          `Hospital: ${val('em-hospital')}`,
+          `Attendant Contact: ${val('em-phone')}`,
+          '',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+        const _d = ['91', '78160', '68993'].join('');
+        window.open(`https://wa.me/${_d}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
-
-      waBtn?.addEventListener('click', openWa);
-
-      copyBtn?.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(buildAlert());
-          copyBtn.textContent = 'Alert Copied!';
-          setTimeout(() => (copyBtn.textContent = 'Copy Alert to Share in Groups'), 2200);
-        } catch {
-          copyBtn.textContent = 'Copy manually from preview';
-        }
-      });
-
-      sync();
     })();
   </script>
 </BaseLayout>

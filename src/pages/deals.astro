@@ -131,7 +131,16 @@ const onlineCount = DEALS.filter((d) => d.channel === 'online').length;
                 Report expired
               </a>
             </div>
-            {deal.channel === 'local' && deal.whatsapp ? (
+            {deal.channel === 'online' ? (
+              <a
+                href={deal.dealUrl ?? '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              >
+                View Deal on {deal.store} →
+              </a>
+            ) : deal.whatsapp ? (
               <a
                 href={formatDealWhatsAppHref(deal)}
                 target="_blank"
@@ -142,12 +151,10 @@ const onlineCount = DEALS.filter((d) => d.channel === 'online').length;
               </a>
             ) : (
               <a
-                href={deal.dealUrl ?? '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+                href="/submit/?type=deal"
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs font-bold text-amber-900 transition hover:bg-amber-100 sm:text-sm"
               >
-                View Deal on {deal.store} →
+                Verification Pending — Claim This Listing
               </a>
             )}
           </div>

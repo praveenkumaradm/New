@@ -2,6 +2,7 @@ import rawDeals from '../../data/deals.json';
 import rawEmergency from '../../data/emergency.json';
 import rawJobs from '../../data/jobs.json';
 import rawListings from '../../data/listings.json';
+import rawTourism from '../../data/tourism.json';
 
 export interface BusinessListing {
   id: string;
@@ -20,9 +21,10 @@ export interface BusinessListing {
 export interface EmergencyContact {
   id: string;
   name: string;
-  group: 'Ambulances & SOS' | 'RIMS & Hospitals' | 'Blood Banks' | '24/7 Pharmacies';
+  group: string;
   area: string;
   phone: string;
+  secondaryPhone?: string;
   hours: string;
   address: string;
   note: string;
@@ -65,6 +67,29 @@ export interface DealOffer {
   claimCode: string;
 }
 
+export interface TouristAttraction {
+  id: string;
+  name: string;
+  location: string;
+  distance: string;
+  category: string;
+  bestSeason: string;
+  entryNote: string;
+  highlights: string;
+  travelTip: string;
+}
+
+export interface StayOption {
+  id: string;
+  tier: string;
+  area: string;
+  priceRange: string;
+  bestFor: string;
+  highlights: string;
+  bookingInfo: string;
+  officialUrl?: string;
+}
+
 export interface CategoryMeta {
   slug: string;
   name: string;
@@ -89,13 +114,15 @@ export const SITE_CONFIG = {
   shortName: 'AdilabadHub',
   url: 'https://adilabadhub.in',
   tagline: "Adilabad's Trusted Civic Portal, Emergency Hub & Local Directory",
-  // Official verification & moderation desk number (never rendered directly in static wa.me hrefs)
-  submissionWhatsApp: '917816068993',
-  submissionDisplayPhone: '+91 78160 68993',
   city: 'Adilabad',
   state: 'Telangana',
   country: 'IN',
   postalCode: '504001',
+};
+
+export const TOURISM_DATA = rawTourism as {
+  attractions: TouristAttraction[];
+  stays: StayOption[];
 };
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -270,11 +297,12 @@ export function getFeaturedVerifiedListings(): BusinessListing[] {
 
 export function formatTelHref(phone: string): string {
   const cleaned = phone.replace(/[^\d+]/g, '');
-  return `tel:${cleaned}`;
+  return cleaned ? `tel:${cleaned}` : '';
 }
 
 export function formatWhatsAppHref(listing: BusinessListing): string {
   const digits = listing.whatsapp.replace(/\D/g, '');
+  if (!digits) return '';
   const prefix = listing.directOwner ? 'Direct Owner Rental Inquiry' : listing.category;
   const message = `Namaste ${listing.name}! I found your listing on ${SITE_CONFIG.name} (${prefix} in ${listing.area}). Could you share availability and details?`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
@@ -282,6 +310,7 @@ export function formatWhatsAppHref(listing: BusinessListing): string {
 
 export function formatJobWhatsAppHref(job: JobListing): string {
   const digits = job.whatsapp.replace(/\D/g, '');
+  if (!digits) return '';
   const message = `Namaste ${job.employer}! I saw the "${job.title}" job opening on ${SITE_CONFIG.name} (${job.area}). I am interested in applying — could you share interview timing?`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
@@ -296,11 +325,6 @@ export function formatDealWhatsAppHref(deal: DealOffer): string {
 export function getScamReportMessage(topic?: string): string {
   const detail = topic ? ` regarding "${topic}"` : '';
   return `Namaste ${SITE_CONFIG.name}! I want to report a suspected scam/fraud in Adilabad${detail} so you can alert the community:\n\nPhone/UPI/Website:\nWhat happened:\nArea/Village:`;
-}
-
-// Encoded desk phone segments assembled strictly client-side on click to deter HTML scrapers
-export function getEncodedDeskNumber(): string {
-  return Buffer.from(SITE_CONFIG.submissionWhatsApp, 'utf8').toString('base64');
 }
 
 export function buildLocalBusinessJsonLd(
@@ -338,7 +362,7 @@ export function buildLocalBusinessJsonLd(
         '@id': `${pageUrl}#${biz.id}`,
         name: biz.name,
         description: biz.description,
-        telephone: biz.phone.replace(/\s+/g, ''),
+        ...(biz.phone ? { telephone: biz.phone.replace(/\s+/g, '') } : {}),
         url: pageUrl,
         priceRange: '₹₹',
         address: {

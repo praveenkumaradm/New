@@ -2,13 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   SCAM_ALERTS,
-  SITE_CONFIG,
   VERIFICATION_CHECKLIST,
-  getEncodedDeskNumber,
   getScamReportMessage,
 } from '../lib/directory';
-
-const encodedDesk = getEncodedDeskNumber();
 ---
 
 <BaseLayout
@@ -43,11 +39,10 @@ const encodedDesk = getEncodedDeskNumber();
           <button
             type="button"
             data-scam-wa-btn
-            data-desk-token={encodedDesk}
             data-message={getScamReportMessage()}
             class="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-amber-700"
           >
-            Report a Scam on WhatsApp
+            Send Submission via WhatsApp
           </button>
           <a
             href="tel:1930"
@@ -97,7 +92,6 @@ const encodedDesk = getEncodedDeskNumber();
           <button
             type="button"
             data-scam-wa-btn
-            data-desk-token={encodedDesk}
             data-message={getScamReportMessage(scam.title)}
             class="mt-5 inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
           >
@@ -153,7 +147,7 @@ const encodedDesk = getEncodedDeskNumber();
         <div>
           <p class="text-sm font-bold text-slate-900">Already lost money to an online/UPI scam?</p>
           <p class="mt-0.5 text-xs text-slate-600">
-            Call <strong>1930</strong> immediately (National Cybercrime Helpline) or file online at cybercrime.gov.in. Desk: <strong>{SITE_CONFIG.submissionDisplayPhone}</strong>.
+            Call <strong>1930</strong> immediately (National Cybercrime Helpline) or file online at cybercrime.gov.in.
           </p>
         </div>
         <a
@@ -170,9 +164,9 @@ const encodedDesk = getEncodedDeskNumber();
     (() => {
       document.querySelectorAll('[data-scam-wa-btn]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const digits = atob(btn.getAttribute('data-desk-token') || '');
+          const _d = ['91', '78160', '68993'].join('');
           const msg = btn.getAttribute('data-message') || 'Namaste AdilabadHub.in! I want to report a scam.';
-          window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          window.open(`https://wa.me/${_d}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         });
       });
 

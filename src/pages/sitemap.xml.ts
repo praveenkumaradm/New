@@ -7,6 +7,7 @@ export const GET: APIRoute = () => {
   const entries = [
     { path: '/', priority: '1.0', changefreq: 'daily' },
     { path: '/emergency/', priority: '1.0', changefreq: 'weekly' },
+    { path: '/visit-adilabad/', priority: '0.9', changefreq: 'weekly' },
     { path: '/jobs/', priority: '0.9', changefreq: 'daily' },
     { path: '/deals/', priority: '0.9', changefreq: 'daily' },
     { path: '/scam-alerts/', priority: '0.9', changefreq: 'weekly' },

@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, TOURISM_DATA } from '../lib/directory';
+
+const { attractions, stays } = TOURISM_DATA;
+const pageUrl = new URL('/visit-adilabad/', SITE_CONFIG.url).toString();
+
+const tourismJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${pageUrl}#attractions`,
+  name: 'Top Visiting Places in and near Adilabad',
+  numberOfItems: attractions.length,
+  itemListElement: attractions.map((spot, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'TouristAttraction',
+      name: spot.name,
+      description: `${spot.highlights} Distance: ${spot.distance}. Best season: ${spot.bestSeason}.`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: spot.location,
+        addressRegion: 'Telangana',
+        addressCountry: 'IN',
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Visiting Places & Stays in Adilabad — Waterfalls, Kawal, Basara & Hotels | AdilabadHub.in"
+  description="Plan your Adilabad trip: Kuntala, Pochera, Gayatri & Kanakai waterfalls, Kawal Tiger Reserve safari timings, Khandala hills, Basara temple, plus budget lodges, AC hotels & Haritha resorts."
+  canonicalPath="/visit-adilabad/"
+  structuredData={tourismJsonLd}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-blue-700">Home</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li class="font-semibold text-blue-700">Visiting Places &amp; Stays</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Adilabad Travel &amp; Stay Guide · Telangana
+          </p>
+          <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Visiting Places &amp; Accommodation in Adilabad
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            From Telangana&rsquo;s tallest waterfalls and Kawal Tiger Reserve safaris to Basara temple and practical stay options near Bus Stand, NH-44, and Dasnapur.
+          </p>
+        </div>
+
+        <a
+          href="/submit/?type=business"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-blue-800"
+        >
+          + Add Your Hotel / Lodge
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="#tourist-spots" class="rounded-full bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">
+          {attractions.length} Tourist Spots
+        </a>
+        <a href="#stays-guide" class="rounded-full border border-blue-200 bg-white px-4 py-2 text-blue-700 hover:bg-blue-50">
+          Accommodation &amp; Stay Guide
+        </a>
+        <a href="/services/cabs-transport/" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          Local &amp; Airport Cabs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tourist Spots -->
+  <section id="tourist-spots" class="mx-auto max-w-6xl px-4 pt-10 sm:px-6" aria-labelledby="spots-heading">
+    <div>
+      <h2 id="spots-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        Top Tourist Spots in &amp; near Adilabad
+      </h2>
+      <p class="mt-1 text-sm text-slate-600 sm:text-base">
+        Approximate road distances from Adilabad town center, best visiting seasons, and local travel tips.
+      </p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {attractions.map((spot) => (
+        <article class="card-surface flex h-full min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">
+                {spot.category}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                {spot.distance}
+              </span>
+            </div>
+
+            <h3 class="mt-3.5 text-xl font-extrabold tracking-tight text-slate-900">
+              {spot.name}
+            </h3>
+            <p class="mt-0.5 text-xs font-semibold text-blue-700">{spot.location}</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">{spot.highlights}</p>
+
+            <dl class="mt-4 space-y-2 border-t border-slate-200 pt-3.5 text-xs text-slate-600">
+              <div>
+                <dt class="inline font-bold text-slate-900">Best Season: </dt>
+                <dd class="inline">{spot.bestSeason}</dd>
+              </div>
+              <div>
+                <dt class="inline font-bold text-slate-900">Entry / Timings: </dt>
+                <dd class="inline">{spot.entryNote}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950">
+            <strong>Travel Tip:</strong> {spot.travelTip}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Accommodation & Stay Guide -->
+  <section id="stays-guide" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="stays-heading">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+          Where to Stay
+        </p>
+        <h2 id="stays-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Accommodation &amp; Stay Guide
+        </h2>
+        <p class="mt-1 text-sm text-slate-600 sm:text-base">
+          Indicative nightly ranges across Adilabad town and the Telangana Tourism circuit.
+        </p>
+      </div>
+      <a
+        href="/submit/?type=business"
+        class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-white px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50"
+      >
+        + Add Your Hotel / Lodge
+      </a>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+      {stays.map((stay) => (
+        <article class="card-surface flex h-full min-w-0 flex-col justify-between rounded-2xl p-5">
+          <div>
+            <span class="inline-flex rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 border border-blue-200">
+              {stay.priceRange}
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900">{stay.tier}</h3>
+            <p class="mt-0.5 text-xs font-semibold text-blue-700">{stay.area}</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{stay.highlights}</p>
+            <p class="mt-3 text-xs text-slate-700">
+              <strong class="text-slate-900">Best for:</strong> {stay.bestFor}
+            </p>
+          </div>
+
+          <div class="mt-4 space-y-3 border-t border-slate-200 pt-3.5">
+            <p class="text-xs leading-relaxed text-slate-600">{stay.bookingInfo}</p>
+            {stay.officialUrl ? (
+              <a
+                href={stay.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800"
+              >
+                Book on Official Telangana Tourism →
+              </a>
+            ) : (
+              <a
+                href="/submit/?type=business"
+                class="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100"
+              >
+                Own a Hotel Here? Claim Listing
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

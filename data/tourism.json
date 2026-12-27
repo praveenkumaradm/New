@@ -1,0 +1,113 @@
+{
+  "attractions": [
+    {
+      "id": "tr-01",
+      "name": "Kuntala Waterfalls",
+      "location": "Neredigonda Mandal",
+      "distance": "~58 km from Adilabad",
+      "category": "Waterfall",
+      "bestSeason": "July – December (post-monsoon peak flow)",
+      "entryNote": "Paid parking & modest entry; ~400 concrete steps down to the viewpoint",
+      "highlights": "Telangana's highest waterfall (~147 ft / 45 m), formed by the Kadem River dropping in two dramatic tiers through forested hills.",
+      "travelTip": "Start early from Adilabad town (NH-44 south to Neredigonda turn-off). Wear gripped footwear — steps and rocks get slippery during rains."
+    },
+    {
+      "id": "tr-02",
+      "name": "Pochera Waterfalls",
+      "location": "Boath Mandal",
+      "distance": "~47 km from Adilabad",
+      "category": "Waterfall",
+      "bestSeason": "July – January",
+      "entryNote": "₹10 entry / ₹50 parking (confirm current forest-gate fees on arrival)",
+      "highlights": "Deep emerald plunge pool framed by wide basalt granite steps, less crowded than Kuntala and easily combined with a Kuntala day trip.",
+      "travelTip": "Avoid swimming in deep zones during monsoon surges. Carry drinking water and light snacks — minimal stalls inside."
+    },
+    {
+      "id": "tr-03",
+      "name": "Gayatri Waterfalls",
+      "location": "Tarnam Khurd / Neredigonda side",
+      "distance": "~60 km from Adilabad",
+      "category": "Waterfall & Trek",
+      "bestSeason": "August – November",
+      "entryNote": "Off-road forest stretch + moderate trek (~2–3 km walk depending on road condition)",
+      "highlights": "Hidden ~100-ft curtain waterfall tucked inside dense Sahyadri hills — favored by trekkers and nature photographers.",
+      "travelTip": "Visit only in daylight with a small group or local guide; limited mobile signal near the gorge."
+    },
+    {
+      "id": "tr-04",
+      "name": "Kanakai Waterfalls",
+      "location": "Bazarhathnoor Mandal",
+      "distance": "~54 km from Adilabad",
+      "category": "Waterfall",
+      "bestSeason": "August – December",
+      "entryNote": "Open scenic waterfall with seasonal approach road",
+      "highlights": "Serene rock-cascade waterfall surrounded by greenery and quiet rural roads — great for peaceful weekend morning drives.",
+      "travelTip": "Best visited right after steady rains; check local weather before crossing small causeways."
+    },
+    {
+      "id": "tr-05",
+      "name": "Kawal Tiger Reserve",
+      "location": "Jannaram",
+      "distance": "~80 km from Adilabad",
+      "category": "Wildlife & Safari",
+      "bestSeason": "November – May (dry months best for wildlife sightings)",
+      "entryNote": "Safari timings: 6:30 AM & 3:30 PM (official forest department permits required)",
+      "highlights": "Rich dry deciduous teak forest spread across the Sahyadri hills, home to deer, peacocks, sloth bears, leopards, and diverse birdlife.",
+      "travelTip": "Book official Telangana Forest safari slots early and stay inside authorized vehicles. Check weekly closure days before leaving."
+    },
+    {
+      "id": "tr-06",
+      "name": "Khandala Hill Station",
+      "location": "Khandala",
+      "distance": "~14 km from Adilabad",
+      "category": "Hill Viewpoint",
+      "bestSeason": "October – February (pleasant misty mornings)",
+      "entryNote": "Free open hillside access",
+      "highlights": "Quick sunrise/sunset escape close to town offering breezy hilltop views across Adilabad plains and surrounding scrub forests.",
+      "travelTip": "Ideal for a 2-hour early morning bike or family car ride. Carry a jacket in winter mornings."
+    },
+    {
+      "id": "tr-07",
+      "name": "Gnana Saraswathi Temple, Basara",
+      "location": "Basara (Godavari Riverbank)",
+      "distance": "~130 km from Adilabad (via NH-44 & Nirmal/Bhainsa)",
+      "category": "Pilgrimage",
+      "bestSeason": "Year-round (Vasantha Panchami & Navaratri are peak festivals)",
+      "entryNote": "Free general darshan; special Aksharabhyasam ticket counters on-site",
+      "highlights": "One of India's rare ancient temples dedicated to Goddess Saraswathi, renowned for the traditional Aksharabhyasam ceremony for children.",
+      "travelTip": "Plan a full-day trip or overnight stay. Reach early morning on weekends to finish Aksharabhyasam smoothly."
+    }
+  ],
+  "stays": [
+    {
+      "id": "st-01",
+      "tier": "Budget Lodges",
+      "area": "Near Bus Stand / Vinayak Chowk",
+      "priceRange": "₹700 – ₹1,200 / night",
+      "bestFor": "Solo travelers, exam visitors, quick overnight transit",
+      "highlights": "Non-AC and basic AC rooms within walking distance of the RTC Bus Stand, restaurants, and auto stands.",
+      "bookingInfo": "Inspect room cleanliness, hot water, and secure lock before paying. Ask for a printed GST/lodge bill.",
+      "officialUrl": ""
+    },
+    {
+      "id": "st-02",
+      "tier": "AC Business Hotels",
+      "area": "NH-44 / Dasnapur",
+      "priceRange": "₹1,500 – ₹3,200 / night",
+      "bestFor": "Families, highway travelers, official visits",
+      "highlights": "Clean AC rooms, parking space, Wi-Fi, elevator access, and convenient highway exits toward Kuntala and Pochera.",
+      "bookingInfo": "Confirm check-in/out timings, complimentary breakfast, and family ID requirements before paying any advance.",
+      "officialUrl": ""
+    },
+    {
+      "id": "st-03",
+      "tier": "Haritha Resorts (Telangana Tourism)",
+      "area": "Kawal / Kuntala Tourism Circuit",
+      "priceRange": "Check official seasonal tariff",
+      "bestFor": "Weekend waterfall trips & nature/safari stays",
+      "highlights": "Government-operated Telangana Tourism Haritha accommodations located near key forest and waterfall destinations.",
+      "bookingInfo": "Book ONLY through the official Telangana Tourism website — avoid unauthorized WhatsApp agents requesting UPI deposits.",
+      "officialUrl": "https://tourism.telangana.gov.in/"
+    }
+  ]
+}

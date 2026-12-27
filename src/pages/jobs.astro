@@ -113,21 +113,32 @@ const jsonLd = buildJobPostingJsonLd(JOBS, pageUrl);
             </dl>
           </div>
 
-          <div class="mt-5 grid grid-cols-2 gap-2.5">
-            <a
-              href={formatTelHref(job.phone)}
-              class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
-            >
-              Call Employer
-            </a>
-            <a
-              href={formatJobWhatsAppHref(job)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#16a34a] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700"
-            >
-              Apply on WhatsApp
-            </a>
+          <div class="mt-5">
+            {job.phone && job.whatsapp ? (
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href={formatTelHref(job.phone)}
+                  class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+                >
+                  Call Employer
+                </a>
+                <a
+                  href={formatJobWhatsAppHref(job)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#16a34a] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700"
+                >
+                  Apply on WhatsApp
+                </a>
+              </div>
+            ) : (
+              <a
+                href="/submit/?type=job"
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs font-bold text-amber-900 transition hover:bg-amber-100 sm:text-sm"
+              >
+                Verification Pending — Claim This Listing
+              </a>
+            )}
           </div>
         </article>
       ))}
