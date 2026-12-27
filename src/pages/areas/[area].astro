@@ -1,0 +1,135 @@
+---
+import ListingCard from '../../components/ListingCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  AREAS,
+  CATEGORIES,
+  SITE_CONFIG,
+  buildLocalBusinessJsonLd,
+  getCategoryByName,
+  getListingsByArea,
+  type AreaMeta,
+} from '../../lib/directory';
+
+export function getStaticPaths() {
+  return AREAS.map((area) => ({
+    params: { area: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: AreaMeta;
+}
+
+const { area } = Astro.props;
+const listings = getListingsByArea(area.name);
+const canonicalPath = `/areas/${area.slug}/`;
+const pageUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const jsonLd = buildLocalBusinessJsonLd(listings, pageUrl, `Local Businesses in ${area.name}, Adilabad`);
+---
+
+<BaseLayout
+  title={area.seoTitle}
+  description={area.metaDescription}
+  canonicalPath={canonicalPath}
+  structuredData={jsonLd}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-blue-700">Home</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li><a href="/#areas" class="hover:text-blue-700">Areas</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li class="font-semibold text-blue-700">{area.name}</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 text-blue-600" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="m9.69 18.933.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 0 0 .281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 1 0 3 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 0 0 2.273 1.765 11.842 11.842 0 0 0 .976.544l.062.029.018.008.006.003ZM10 11.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" clip-rule="evenodd" />
+            </svg>
+            Adilabad Locality Guide
+          </p>
+          <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Services &amp; Shops in {area.name}
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {area.highlight}
+          </p>
+          <p class="mt-2 text-xs font-medium text-blue-700">
+            Key landmarks: {area.nearbyLandmarks}
+          </p>
+        </div>
+
+        <a
+          href="/submit/"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+        >
+          List a Shop in {area.name}
+        </a>
+      </div>
+
+      {area.slug === 'bangariguda' && (
+        <div class="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
+          <p class="text-sm text-amber-950">
+            <strong>Bypass Road Update:</strong> Bangariguda anchors the planned <strong>66-ft Bangariguda–Kachkanti bypass road</strong> linked to the Adilabad Airport project.
+          </p>
+          <a
+            href="/adilabad-airport-updates/"
+            class="shrink-0 rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-amber-700"
+          >
+            View Airport Tracker
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Listings in this area -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-extrabold tracking-tight text-slate-900">
+        {listings.length} {listings.length === 1 ? 'Business' : 'Businesses'} in {area.name}
+      </h2>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        {CATEGORIES.filter((cat) =>
+          listings.some((l) => getCategoryByName(l.category)?.slug === cat.slug),
+        ).map((cat) => (
+          <a
+            href={`/services/${cat.slug}/?area=${area.slug}`}
+            class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-semibold text-blue-700 hover:bg-blue-100"
+          >
+            {cat.shortName}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {listings.map((listing) => (
+        <ListingCard listing={listing} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Explore other areas -->
+  <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Explore Nearby Adilabad Areas</h2>
+    <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+      {AREAS.filter((other) => other.slug !== area.slug).map((other) => (
+        <a
+          href={`/areas/${other.slug}/`}
+          class="card-surface rounded-2xl p-4 transition hover:bg-blue-50/40"
+        >
+          <p class="text-base font-bold text-slate-900">{other.name}</p>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">{other.nearbyLandmarks}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,234 @@
+---
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  AREAS,
+  CATEGORIES,
+  SITE_CONFIG,
+  buildLocalBusinessJsonLd,
+  getAreaByName,
+  getListingsByCategory,
+  type CategoryMeta,
+} from '../../lib/directory';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+const listings = getListingsByCategory(category.name);
+const canonicalPath = `/services/${category.slug}/`;
+const pageUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const jsonLd = buildLocalBusinessJsonLd(listings, pageUrl, `${category.name} in Adilabad`);
+
+const areaCounts = AREAS.map((area) => ({
+  ...area,
+  count: listings.filter((item) => getAreaByName(item.area)?.slug === area.slug).length,
+}));
+---
+
+<BaseLayout
+  title={category.seoTitle}
+  description={category.metaDescription}
+  canonicalPath={canonicalPath}
+  structuredData={jsonLd}
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-blue-700">Home</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li><a href="/#categories" class="hover:text-blue-700">Services</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li class="font-semibold text-blue-700">{category.name}</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-4">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-sm">
+            <CategoryIcon name={category.icon} class="h-7 w-7" />
+          </span>
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              {category.name} in Adilabad
+            </h1>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              {category.tagline} Use the area filters below to jump directly to providers in your neighborhood.
+            </p>
+          </div>
+        </div>
+        <a
+          href={category.slug === 'rentals-pg' ? '/submit/?type=rental' : '/submit/?type=business'}
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+        >
+          {category.slug === 'rentals-pg' ? '+ Post Direct Owner Rental' : `+ Add your ${category.shortName.toLowerCase()} listing`}
+        </a>
+      </div>
+
+      <!-- Interactive Area Filter Buttons -->
+      <div class="mt-7" role="group" aria-label="Filter businesses by Adilabad area">
+        <p class="mb-2.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+          Filter by Area
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-area-filter="all"
+            aria-pressed="true"
+            class="area-filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 aria-[pressed=true]:border-blue-700 aria-[pressed=true]:bg-blue-700 aria-[pressed=true]:text-white aria-[pressed=true]:hover:border-blue-800 aria-[pressed=true]:hover:bg-blue-800 sm:text-sm"
+          >
+            All Areas ({listings.length})
+          </button>
+          {areaCounts.map((area) => (
+            <button
+              type="button"
+              data-area-filter={area.slug}
+              aria-pressed="false"
+              class="area-filter-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 aria-[pressed=true]:border-blue-700 aria-[pressed=true]:bg-blue-700 aria-[pressed=true]:text-white aria-[pressed=true]:hover:border-blue-800 aria-[pressed=true]:hover:bg-blue-800 sm:text-sm"
+            >
+              {area.name} ({area.count})
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listings Grid -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6" aria-live="polite">
+    <div class="mb-5 flex items-center justify-between gap-3">
+      <p id="filter-status" class="text-sm font-medium text-slate-600">
+        Showing <strong class="text-slate-900">{listings.length}</strong> {listings.length === 1 ? 'listing' : 'listings'} across all Adilabad areas
+      </p>
+    </div>
+
+    <div id="category-listings-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {listings.map((listing) => (
+        <div data-card-slot data-area={getAreaByName(listing.area)?.slug ?? ''}>
+          <ListingCard listing={listing} showCategoryBadge={false} />
+        </div>
+      ))}
+    </div>
+
+    <div
+      id="category-empty-state"
+      class="mt-4 hidden rounded-2xl border border-slate-200 bg-white p-8 text-center"
+    >
+      <p class="text-base font-bold text-slate-900">
+        No {category.name.toLowerCase()} listed in <span id="empty-area-name">this area</span> yet.
+      </p>
+      <p class="mt-1.5 text-sm text-slate-600">
+        Try viewing all areas across Adilabad, or submit a shop you trust in this locality for free.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <button
+          id="reset-area-filter"
+          type="button"
+          class="rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+        >
+          Show All Areas
+        </button>
+        <a
+          href="/submit/"
+          class="rounded-xl border border-blue-200 bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+        >
+          Submit a Local Business
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other categories cross-links -->
+  <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+    <h2 class="text-xl font-extrabold tracking-tight text-slate-900">Other Service Categories</h2>
+    <div class="mt-4 flex flex-wrap gap-2.5">
+      {CATEGORIES.filter((c) => c.slug !== category.slug).map((other) => (
+        <a
+          href={`/services/${other.slug}/`}
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+        >
+          <CategoryIcon name={other.icon} class="h-4 w-4 text-blue-600" />
+          {other.name}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('.area-filter-btn'));
+      const slots = Array.from(document.querySelectorAll('[data-card-slot]'));
+      const status = document.getElementById('filter-status');
+      const emptyState = document.getElementById('category-empty-state');
+      const emptyAreaName = document.getElementById('empty-area-name');
+      const resetBtn = document.getElementById('reset-area-filter');
+
+      const areaLabels = {
+        bangariguda: 'Bangariguda',
+        dasnapur: 'Dasnapur',
+        mavala: 'Mavala',
+        'vinayak-chowk': 'Vinayak Chowk',
+        'gunj-road': 'Gunj Road',
+      };
+
+      const setActive = (areaSlug) => {
+        const valid = areaSlug === 'all' || areaLabels[areaSlug];
+        const target = valid ? areaSlug : 'all';
+
+        buttons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-area-filter') === target;
+          btn.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        let visibleCount = 0;
+        slots.forEach((slot) => {
+          const match = target === 'all' || slot.getAttribute('data-area') === target;
+          slot.classList.toggle('hidden', !match);
+          if (match) visibleCount += 1;
+        });
+
+        if (status) {
+          if (target === 'all') {
+            status.innerHTML = `Showing <strong class="text-slate-900">${visibleCount}</strong> ${visibleCount === 1 ? 'listing' : 'listings'} across all Adilabad areas`;
+          } else {
+            status.innerHTML = `Showing <strong class="text-slate-900">${visibleCount}</strong> ${visibleCount === 1 ? 'listing' : 'listings'} in <strong class="text-slate-900">${areaLabels[target]}</strong>`;
+          }
+        }
+
+        if (emptyState && emptyAreaName) {
+          emptyState.classList.toggle('hidden', visibleCount > 0);
+          emptyAreaName.textContent = areaLabels[target] || 'this area';
+        }
+
+        const url = new URL(window.location.href);
+        if (target === 'all') {
+          url.searchParams.delete('area');
+        } else {
+          url.searchParams.set('area', target);
+        }
+        window.history.replaceState({}, '', url.toString());
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActive(btn.getAttribute('data-area-filter') || 'all');
+        });
+      });
+
+      resetBtn?.addEventListener('click', () => setActive('all'));
+
+      const initialArea = new URLSearchParams(window.location.search).get('area');
+      if (initialArea) setActive(initialArea);
+    })();
+  </script>
+</BaseLayout>

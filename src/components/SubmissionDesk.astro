@@ -1,0 +1,699 @@
+---
+import { AREAS, CATEGORIES, SITE_CONFIG, getEncodedDeskNumber } from '../lib/directory';
+
+const encodedDesk = getEncodedDeskNumber();
+
+const submissionTabs = [
+  { id: 'deal', label: 'Post a Deal', desc: 'Local shop or Amazon/Flipkart', tone: 'blue' },
+  { id: 'emergency', label: 'Emergency / Blood', desc: 'Urgent blood, ambulance, pharmacy', tone: 'red' },
+  { id: 'job', label: 'Post a Local Job', desc: 'Zero fee — verified employers', tone: 'blue' },
+  { id: 'rental', label: 'Direct Rental', desc: '1–2 BHK / PG · Zero brokerage', tone: 'blue' },
+  { id: 'business', label: 'Business / Service', desc: 'Shops, clinics, cabs, repairs', tone: 'blue' },
+  { id: 'scam', label: 'Report a Scam', desc: 'Alert Adilabad about fraud', tone: 'amber' },
+];
+---
+
+<section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700">Home</a></li>
+        <li aria-hidden="true" class="text-slate-400">/</li>
+        <li class="font-semibold text-blue-700">Post &amp; Submit for Review</li>
+      </ol>
+    </nav>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Post &amp; Submit for Review
+        </h1>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          Choose a category below to prepare a clean WhatsApp submission (with a ready-to-paste JSON snippet) for the official AdilabadHub.in verification &amp; moderation desk: <strong class="text-slate-900">{SITE_CONFIG.submissionDisplayPhone}</strong>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Required manual verification notice -->
+    <div class="mt-5 flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-xs leading-relaxed text-slate-800 sm:text-sm">
+      <svg viewBox="0 0 20 20" class="mt-0.5 h-5 w-5 shrink-0 text-blue-700" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+      </svg>
+      <p>
+        <em>All submissions are manually verified by the AdilabadHub.in team before publishing to keep Adilabad 100% fraud-free.</em>
+      </p>
+    </div>
+
+    <!-- 6-Tab Selector -->
+    <div class="mt-6" role="tablist" aria-label="Choose submission type">
+      <p class="mb-2.5 text-xs font-bold uppercase tracking-wider text-blue-700">
+        Step 1 — Select What You Are Submitting
+      </p>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {submissionTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-sub-type={tab.id}
+            data-tone={tab.tone}
+            class="sub-type-btn flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-300 aria-[selected=true]:border-blue-700 aria-[selected=true]:bg-blue-700 aria-[selected=true]:text-white"
+          >
+            <span class="text-sm font-bold">{tab.label}</span>
+            <span class="mt-0.5 text-xs opacity-80">{tab.desc}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <!-- Dynamic Form -->
+    <form
+      id="submission-form"
+      class="card-surface rounded-3xl p-5 sm:p-7 lg:col-span-7"
+      data-desk-token={encodedDesk}
+    >
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+        Step 2 — <span id="active-form-label">Post a Deal</span>
+      </p>
+
+      <div class="mt-4 space-y-4">
+        <!-- DEAL FIELDS -->
+        <div data-panel="deal" class="space-y-4">
+          <div>
+            <label for="deal-title" class="block text-sm font-semibold text-slate-900">Deal Title <span class="text-red-600">*</span></label>
+            <input id="deal-title" type="text" placeholder="e.g., 25kg Rice + 5L Oil Combo Offer" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="deal-channel" class="block text-sm font-semibold text-slate-900">Deal Type <span class="text-red-600">*</span></label>
+              <select id="deal-channel" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                <option value="local">Local Adilabad Shop</option>
+                <option value="online">Online Deal - Flipkart/Amazon/Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="deal-store" class="block text-sm font-semibold text-slate-900">Shop Name or Store Link <span class="text-red-600">*</span></label>
+              <input id="deal-store" type="text" placeholder="Shop name or https://amazon.in/..." class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="deal-price" class="block text-sm font-semibold text-slate-900">Offer Price / Discount <span class="text-red-600">*</span></label>
+              <input id="deal-price" type="text" placeholder="e.g., ₹2,150 (₹320 OFF)" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+            <div>
+              <label for="deal-expiry" class="block text-sm font-semibold text-slate-900">Expiry Date <span class="text-red-600">*</span></label>
+              <input id="deal-expiry" type="date" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="deal-area" class="block text-sm font-semibold text-slate-900">Area (if local)</label>
+              <select id="deal-area" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                {AREAS.map((a) => <option value={a.name}>{a.name}</option>)}
+                <option value="Online (Delivery to 504001)">Online (Delivery to 504001)</option>
+              </select>
+            </div>
+            <div>
+              <label for="deal-phone" class="block text-sm font-semibold text-slate-900">Submitter Phone <span class="text-red-600">*</span></label>
+              <input id="deal-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div>
+            <label for="deal-desc" class="block text-sm font-semibold text-slate-900">Offer Details / Claim Code</label>
+            <textarea id="deal-desc" rows="2" placeholder="Included items, minimum purchase, or promo code..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"></textarea>
+          </div>
+        </div>
+
+        <!-- EMERGENCY FIELDS -->
+        <div data-panel="emergency" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="em-type" class="block text-sm font-semibold text-slate-900">Emergency Type <span class="text-red-600">*</span></label>
+              <select id="em-type" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
+                <option value="Urgent Blood Requirement">Urgent Blood Requirement</option>
+                <option value="Ambulance / Hospital Help">Ambulance / Hospital Help</option>
+                <option value="24/7 Pharmacy">24/7 Pharmacy</option>
+              </select>
+            </div>
+            <div>
+              <label for="em-blood" class="block text-sm font-semibold text-slate-900">Blood Group (if applicable)</label>
+              <select id="em-blood" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100">
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="Platelets / SDP">Platelets / SDP</option>
+                <option value="N/A">Not Applicable</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="em-hospital" class="block text-sm font-semibold text-slate-900">Hospital / Pharmacy Name in Adilabad <span class="text-red-600">*</span></label>
+            <input id="em-hospital" type="text" placeholder="e.g., RIMS Adilabad, Casualty / ICU Ward" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="em-phone" class="block text-sm font-semibold text-slate-900">Attendant Contact Number <span class="text-red-600">*</span></label>
+              <input id="em-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+            </div>
+            <div>
+              <label for="em-units" class="block text-sm font-semibold text-slate-900">Units / Timing</label>
+              <input id="em-units" type="text" placeholder="e.g., 2 units needed within 3 hrs" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100" />
+            </div>
+          </div>
+          <div>
+            <label for="em-note" class="block text-sm font-semibold text-slate-900">Urgency Note <span class="text-red-600">*</span></label>
+            <textarea id="em-note" rows="2" placeholder="Patient ward, hospital requisition slip availability, landmarks..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-100"></textarea>
+          </div>
+        </div>
+
+        <!-- JOB FIELDS -->
+        <div data-panel="job" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="job-role" class="block text-sm font-semibold text-slate-900">Job Role <span class="text-red-600">*</span></label>
+              <input id="job-role" type="text" placeholder="e.g., Shop Accountant / Sales Assistant" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+            <div>
+              <label for="job-company" class="block text-sm font-semibold text-slate-900">Shop / Company Name <span class="text-red-600">*</span></label>
+              <input id="job-company" type="text" placeholder="e.g., Lakshmi Kirana & General" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="job-area" class="block text-sm font-semibold text-slate-900">Adilabad Locality <span class="text-red-600">*</span></label>
+              <select id="job-area" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                {AREAS.map((a) => <option value={a.name}>{a.name}</option>)}
+                <option value="RIMS / Collectorate Area">RIMS / Collectorate Area</option>
+                <option value="Other Adilabad Area">Other Adilabad Area</option>
+              </select>
+            </div>
+            <div>
+              <label for="job-salary" class="block text-sm font-semibold text-slate-900">Monthly Salary Range <span class="text-red-600">*</span></label>
+              <input id="job-salary" type="text" placeholder="e.g., ₹12,000 – ₹16,000 / month" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="job-timing" class="block text-sm font-semibold text-slate-900">Timing <span class="text-red-600">*</span></label>
+              <input id="job-timing" type="text" placeholder="e.g., Mon–Sat: 9:30 AM – 7:30 PM" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+            <div>
+              <label for="job-phone" class="block text-sm font-semibold text-slate-900">Employer Phone <span class="text-red-600">*</span></label>
+              <input id="job-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div>
+            <label for="job-desc" class="block text-sm font-semibold text-slate-900">Address &amp; Responsibilities</label>
+            <textarea id="job-desc" rows="2" placeholder="Shop street address, experience needed, languages..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"></textarea>
+          </div>
+          <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-green-200 bg-green-50 p-3 text-xs font-semibold text-green-800">
+            <input id="job-zero-fee" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-green-400 text-green-600 focus:ring-green-600" />
+            <span>Zero registration/application fees charged to candidates (mandatory confirmation).</span>
+          </label>
+        </div>
+
+        <!-- RENTAL FIELDS -->
+        <div data-panel="rental" class="hidden space-y-4">
+          <div>
+            <label for="ren-title" class="block text-sm font-semibold text-slate-900">Property Title <span class="text-red-600">*</span></label>
+            <input id="ren-title" type="text" placeholder="e.g., 2 BHK Ground Floor Portion — Near Park" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="ren-area" class="block text-sm font-semibold text-slate-900">Locality <span class="text-red-600">*</span></label>
+              <select id="ren-area" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                {AREAS.map((a) => <option value={a.name}>{a.name}</option>)}
+                <option value="Other Adilabad Area">Other Adilabad Area</option>
+              </select>
+            </div>
+            <div>
+              <label for="ren-rent" class="block text-sm font-semibold text-slate-900">Monthly Rent &amp; Deposit <span class="text-red-600">*</span></label>
+              <input id="ren-rent" type="text" placeholder="e.g., ₹8,500/mo · Zero brokerage" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="ren-phone" class="block text-sm font-semibold text-slate-900">Direct Owner Phone <span class="text-red-600">*</span></label>
+              <input id="ren-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+            <div>
+              <label for="ren-hours" class="block text-sm font-semibold text-slate-900">Visiting Hours</label>
+              <input id="ren-hours" type="text" placeholder="e.g., Daily 9:00 AM – 7:00 PM" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div>
+            <label for="ren-address" class="block text-sm font-semibold text-slate-900">Address, Water, Parking &amp; Notes <span class="text-red-600">*</span></label>
+            <textarea id="ren-address" rows="2" placeholder="Colony, landmark, separate meter, family/bachelor preference..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"></textarea>
+          </div>
+          <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs font-semibold text-slate-800">
+            <input id="ren-owner-confirm" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-blue-300 text-blue-700 focus:ring-blue-600" />
+            <span>I am the direct property owner (NOT a broker) and charge ZERO brokerage.</span>
+          </label>
+        </div>
+
+        <!-- BUSINESS FIELDS -->
+        <div data-panel="business" class="hidden space-y-4">
+          <div>
+            <label for="biz-name" class="block text-sm font-semibold text-slate-900">Business / Shop Name <span class="text-red-600">*</span></label>
+            <input id="biz-name" type="text" placeholder="e.g., Sri Venkateswara Medical & General" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="biz-cat" class="block text-sm font-semibold text-slate-900">Category</label>
+              <select id="biz-cat" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                {CATEGORIES.filter((c) => c.slug !== 'rentals-pg').map((c) => <option value={c.name}>{c.name}</option>)}
+                <option value="Other Local Service">Other Local Service</option>
+              </select>
+            </div>
+            <div>
+              <label for="biz-area" class="block text-sm font-semibold text-slate-900">Area / Locality</label>
+              <select id="biz-area" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100">
+                {AREAS.map((a) => <option value={a.name}>{a.name}</option>)}
+                <option value="Other Adilabad Area">Other Adilabad Area</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="biz-address" class="block text-sm font-semibold text-slate-900">Street Address &amp; Landmark <span class="text-red-600">*</span></label>
+            <input id="biz-address" type="text" placeholder="Shop No., Road, Near Landmark, Adilabad 504001" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="biz-phone" class="block text-sm font-semibold text-slate-900">Phone / WhatsApp Number <span class="text-red-600">*</span></label>
+              <input id="biz-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+            <div>
+              <label for="biz-hours" class="block text-sm font-semibold text-slate-900">Opening Hours</label>
+              <input id="biz-hours" type="text" placeholder="e.g., Mon–Sat: 9:00 AM – 8:30 PM" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100" />
+            </div>
+          </div>
+          <div>
+            <label for="biz-desc" class="block text-sm font-semibold text-slate-900">Short Description <span class="text-red-600">*</span></label>
+            <textarea id="biz-desc" rows="2" placeholder="Services, products, delivery or emergency availability..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"></textarea>
+          </div>
+        </div>
+
+        <!-- SCAM REPORT FIELDS -->
+        <div data-panel="scam" class="hidden space-y-4">
+          <div>
+            <label for="scam-title" class="block text-sm font-semibold text-slate-900">Scam / Fraud Type <span class="text-red-600">*</span></label>
+            <input id="scam-title" type="text" placeholder="e.g., Fake Airport Land Broker / Job Fee Request" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-100" />
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="scam-suspect" class="block text-sm font-semibold text-slate-900">Suspect Phone / UPI / Link <span class="text-red-600">*</span></label>
+              <input id="scam-suspect" type="text" placeholder="9XXXXXXXXX or xyz@upi" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-100" />
+            </div>
+            <div>
+              <label for="scam-area" class="block text-sm font-semibold text-slate-900">Village / Locality / Platform</label>
+              <input id="scam-area" type="text" placeholder="e.g., WhatsApp / Kachkanti / OLX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-100" />
+            </div>
+          </div>
+          <div>
+            <label for="scam-phone" class="block text-sm font-semibold text-slate-900">Your Phone (kept private for verification)</label>
+            <input id="scam-phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" class="mt-1.5 block h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-100" />
+          </div>
+          <div>
+            <label for="scam-desc" class="block text-sm font-semibold text-slate-900">What Happened? <span class="text-red-600">*</span></label>
+            <textarea id="scam-desc" rows="3" placeholder="Brief factual description to warn residents (for lost money, also call 1930)..." class="mt-1.5 block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-100"></textarea>
+          </div>
+        </div>
+
+        <p id="form-error" class="hidden rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"></p>
+
+        <button
+          id="submit-wa-btn"
+          type="submit"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-green-700 active:scale-[0.99]"
+        >
+          Send Submission on WhatsApp for Review
+        </button>
+      </div>
+    </form>
+
+    <!-- Live Preview (Human-readable + Ready-to-copy JSON) -->
+    <aside class="space-y-5 lg:col-span-5">
+      <div class="rounded-3xl border border-blue-200 bg-blue-50/70 p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-slate-900">WhatsApp &amp; JSON Preview</h2>
+          <span class="rounded-full border border-blue-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+            Moderation Ready
+          </span>
+        </div>
+        <p class="mt-1 text-xs text-slate-600">
+          Sent dynamically to moderation desk <strong class="text-slate-900">{SITE_CONFIG.submissionDisplayPhone}</strong> with a ready-to-paste JSON snippet at the bottom.
+        </p>
+
+        <pre
+          id="wa-preview-text"
+          class="mt-4 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-blue-200 bg-white p-4 font-mono text-[11px] leading-relaxed text-slate-800 shadow-xs"
+        ></pre>
+
+        <div class="mt-4 flex flex-col gap-2.5">
+          <button
+            id="wa-open-btn"
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#16a34a] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
+          >
+            Open WhatsApp ({SITE_CONFIG.submissionDisplayPhone})
+          </button>
+          <button
+            id="copy-wa-message"
+            type="button"
+            class="inline-flex min-h-10 items-center justify-center rounded-xl border border-blue-200 bg-white px-4 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50"
+          >
+            Copy Message + JSON Snippet
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5">
+        <h3 class="text-sm font-bold text-slate-900">Anti-Misuse &amp; Review Policy</h3>
+        <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-slate-600">
+          <li>• No paid job fees, broker rentals, or unapproved land-plot promotions.</li>
+          <li>• No unmoderated comments, defamation, or fake negative reviews.</li>
+          <li>• Need to correct or remove a listing? Visit <a href="/update-or-remove-listing/" class="font-semibold text-blue-700 underline">Update or Remove Listing</a>.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('submission-form');
+    const tabs = Array.from(document.querySelectorAll('.sub-type-btn'));
+    const panels = Array.from(document.querySelectorAll('[data-panel]'));
+    const activeLabel = document.getElementById('active-form-label');
+    const preview = document.getElementById('wa-preview-text');
+    const errorBox = document.getElementById('form-error');
+    const copyBtn = document.getElementById('copy-wa-message');
+    const openBtn = document.getElementById('wa-open-btn');
+    if (!form || !preview) return;
+
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const digitsOnly = (s) => s.replace(/\D/g, '');
+    const today = new Date().toISOString().split('T')[0];
+
+    const deskDigits = () => atob(form.getAttribute('data-desk-token') || '');
+
+    const labels = {
+      deal: 'Post a Deal',
+      emergency: 'Post Emergency / Blood Need',
+      job: 'Post a Local Job',
+      rental: 'Post Direct Owner Rental',
+      business: 'Post Business / Service',
+      scam: 'Report a Scam',
+    };
+
+    let current = 'deal';
+
+    const buildPayload = () => {
+      if (current === 'deal') {
+        const channel = val('deal-channel') || 'local';
+        const store = val('deal-store') || 'TBD';
+        const isUrl = /^https?:\/\//i.test(store);
+        const obj = {
+          id: 'dl-new',
+          channel,
+          title: val('deal-title') || '[Deal Title]',
+          store: isUrl ? (channel === 'online' ? 'Online Store' : 'Local Shop') : store,
+          category: channel === 'online' ? 'Online Deals' : 'Local Offer',
+          area: val('deal-area') || (channel === 'online' ? 'Online (Delivery to 504001)' : 'Adilabad'),
+          discountBadge: val('deal-price') || '[Discount]',
+          originalPrice: 'See Store',
+          offerPrice: val('deal-price') || '[Offer Price]',
+          expiryDate: val('deal-expiry') || today,
+          description: val('deal-desc') || 'Verify terms directly before checkout.',
+          ...(isUrl ? { dealUrl: store } : { whatsapp: digitsOnly(val('deal-phone')) || '', phone: val('deal-phone') || '' }),
+          claimCode: 'ADILABADHUB',
+        };
+        const msg = [
+          'DEAL SUBMISSION — AdilabadHub.in',
+          `Deal Title: ${obj.title}`,
+          `Deal Type: ${channel === 'online' ? 'Online Deal (Flipkart/Amazon/Other)' : 'Local Adilabad Shop'}`,
+          `Shop / Link: ${store}`,
+          `Offer / Discount: ${obj.offerPrice}`,
+          `Expiry Date: ${obj.expiryDate}`,
+          `Submitter Phone: ${val('deal-phone') || '[Phone]'}`,
+          `Details: ${obj.description}`,
+          '',
+          'Ready-to-paste JSON for data/deals.json:',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+        return msg;
+      }
+
+      if (current === 'emergency') {
+        const emType = val('em-type') || 'Urgent Blood Requirement';
+        const blood = val('em-blood') || 'N/A';
+        const hospital = val('em-hospital') || '[Hospital Name]';
+        const phone = val('em-phone') || '[Contact Number]';
+        const units = val('em-units') || '';
+        const note = val('em-note') || '[Urgency Note]';
+        const groupMap = {
+          'Urgent Blood Requirement': 'Blood Banks',
+          'Ambulance / Hospital Help': 'Ambulances & SOS',
+          '24/7 Pharmacy': '24/7 Pharmacies',
+        };
+        const obj = {
+          id: 'em-new',
+          name: emType === 'Urgent Blood Requirement' ? `URGENT Blood (${blood}) — ${hospital}` : `${emType} — ${hospital}`,
+          group: groupMap[emType] || 'Ambulances & SOS',
+          area: hospital,
+          phone,
+          hours: units || 'URGENT',
+          address: hospital,
+          note,
+          official: false,
+          verifiedAt: today,
+        };
+        return [
+          'EMERGENCY / BLOOD SUBMISSION — AdilabadHub.in',
+          `Type: ${emType}`,
+          `Blood Group: ${blood}`,
+          `Hospital / Location: ${hospital}`,
+          `Attendant Phone: ${phone}`,
+          `Units / Timing: ${units || '-'}`,
+          `Urgency Note: ${note}`,
+          '',
+          'Ready-to-paste JSON for data/emergency.json:',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+      }
+
+      if (current === 'job') {
+        const phone = val('job-phone') || '[Employer Phone]';
+        const obj = {
+          id: 'jb-new',
+          title: val('job-role') || '[Job Role]',
+          employer: val('job-company') || '[Shop/Company]',
+          area: val('job-area') || 'Adilabad',
+          address: `${val('job-area') || 'Adilabad'}, Telangana 504001`,
+          salary: val('job-salary') || '[Salary Range]',
+          jobType: 'Full-time',
+          experience: 'Contact employer',
+          hours: val('job-timing') || '[Timing]',
+          description: val('job-desc') || 'Zero registration fee verified local opening.',
+          phone,
+          whatsapp: digitsOnly(phone),
+          postedDate: today,
+          verified: true,
+        };
+        return [
+          'ZERO-FEE JOB SUBMISSION — AdilabadHub.in',
+          `Job Role: ${obj.title}`,
+          `Employer: ${obj.employer}`,
+          `Locality: ${obj.area}`,
+          `Monthly Salary: ${obj.salary}`,
+          `Timing: ${obj.hours}`,
+          `Employer Phone: ${phone}`,
+          `Zero Fee Confirmed: ${document.getElementById('job-zero-fee')?.checked ? 'YES' : 'NO'}`,
+          `Notes: ${obj.description}`,
+          '',
+          'Ready-to-paste JSON for data/jobs.json:',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+      }
+
+      if (current === 'rental') {
+        const phone = val('ren-phone') || '[Owner Phone]';
+        const obj = {
+          id: 'rt-new',
+          name: val('ren-title') || '[Property Title]',
+          category: 'Rentals & PG',
+          area: val('ren-area') || 'Dasnapur',
+          address: val('ren-address') || '[Address & Landmark]',
+          phone,
+          whatsapp: digitsOnly(phone),
+          hours: val('ren-hours') || 'Visits by appointment',
+          description: `${val('ren-rent') || '[Rent]'}. ${val('ren-address') || ''}`.trim(),
+          verified: true,
+          directOwner: true,
+        };
+        return [
+          'DIRECT OWNER RENTAL SUBMISSION — AdilabadHub.in',
+          `Property: ${obj.name}`,
+          `Locality: ${obj.area}`,
+          `Rent & Deposit: ${val('ren-rent') || '[Rent]'}`,
+          `Owner Phone: ${phone}`,
+          `Direct Owner Confirmed: ${document.getElementById('ren-owner-confirm')?.checked ? 'YES' : 'NO'}`,
+          `Address & Details: ${obj.address}`,
+          '',
+          'Ready-to-paste JSON for data/listings.json:',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+      }
+
+      if (current === 'business') {
+        const phone = val('biz-phone') || '[Phone]';
+        const obj = {
+          id: 'bl-new',
+          name: val('biz-name') || '[Business Name]',
+          category: val('biz-cat') || 'Doctors & Clinics',
+          area: val('biz-area') || 'Dasnapur',
+          address: val('biz-address') || '[Address]',
+          phone,
+          whatsapp: digitsOnly(phone),
+          hours: val('biz-hours') || '[Hours]',
+          description: val('biz-desc') || '[Description]',
+          verified: true,
+        };
+        return [
+          'BUSINESS LISTING SUBMISSION — AdilabadHub.in',
+          `Business: ${obj.name}`,
+          `Category: ${obj.category}`,
+          `Area: ${obj.area}`,
+          `Address: ${obj.address}`,
+          `Phone: ${phone}`,
+          `Hours: ${obj.hours}`,
+          `Description: ${obj.description}`,
+          '',
+          'Ready-to-paste JSON for data/listings.json:',
+          JSON.stringify(obj, null, 2),
+        ].join('\n');
+      }
+
+      const scamObj = {
+        id: 'sc-report',
+        severity: 'Under Review',
+        title: val('scam-title') || '[Scam Title]',
+        suspect: val('scam-suspect') || '[Phone/UPI/Link]',
+        area: val('scam-area') || 'Adilabad',
+        summary: val('scam-desc') || '[What Happened]',
+        reportedOn: today,
+      };
+      return [
+        'SCAM ALERT REPORT — AdilabadHub.in',
+        `Scam Title: ${scamObj.title}`,
+        `Suspect Phone/UPI/Link: ${scamObj.suspect}`,
+        `Area/Platform: ${scamObj.area}`,
+        `Reporter Phone (private): ${val('scam-phone') || '-'}`,
+        `Details: ${scamObj.summary}`,
+        '',
+        'Moderation JSON:',
+        JSON.stringify(scamObj, null, 2),
+      ].join('\n');
+    };
+
+    const sync = () => {
+      preview.textContent = buildPayload();
+    };
+
+    const setTab = (type) => {
+      if (!labels[type]) type = 'deal';
+      current = type;
+      activeLabel.textContent = labels[type];
+      errorBox.classList.add('hidden');
+
+      tabs.forEach((t) => {
+        t.setAttribute('aria-selected', String(t.getAttribute('data-sub-type') === type));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.getAttribute('data-panel') !== type);
+      });
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('type', type);
+      window.history.replaceState({}, '', url.toString());
+      sync();
+    };
+
+    const validateCurrent = () => {
+      if (current === 'deal' && (!val('deal-title') || !val('deal-store') || !val('deal-price') || !val('deal-phone'))) {
+        return 'Please fill in Deal Title, Shop/Link, Offer Price, and Submitter Phone.';
+      }
+      if (current === 'emergency' && (!val('em-hospital') || !val('em-phone') || !val('em-note'))) {
+        return 'Please fill in Hospital/Location, Attendant Contact, and Urgency Note.';
+      }
+      if (current === 'job') {
+        if (!val('job-role') || !val('job-company') || !val('job-salary') || !val('job-timing') || !val('job-phone')) {
+          return 'Please fill in Job Role, Company, Salary, Timing, and Employer Phone.';
+        }
+        if (!document.getElementById('job-zero-fee')?.checked) {
+          return 'Please confirm the mandatory checkbox: Zero registration/application fees charged to candidates.';
+        }
+      }
+      if (current === 'rental') {
+        if (!val('ren-title') || !val('ren-rent') || !val('ren-phone') || !val('ren-address')) {
+          return 'Please fill in Property Title, Rent, Direct Owner Phone, and Address.';
+        }
+        if (!document.getElementById('ren-owner-confirm')?.checked) {
+          return 'Please confirm you are the direct owner charging zero brokerage.';
+        }
+      }
+      if (current === 'business' && (!val('biz-name') || !val('biz-address') || !val('biz-phone') || !val('biz-desc'))) {
+        return 'Please fill in Business Name, Address, Phone, and Description.';
+      }
+      if (current === 'scam' && (!val('scam-title') || !val('scam-suspect') || !val('scam-desc'))) {
+        return 'Please fill in Scam Type, Suspect Phone/UPI/Link, and What Happened.';
+      }
+      return '';
+    };
+
+    const launchWhatsApp = () => {
+      const err = validateCurrent();
+      if (err) {
+        errorBox.textContent = err;
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+      const url = `https://wa.me/${deskDigits()}?text=${encodeURIComponent(buildPayload())}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    tabs.forEach((t) => t.addEventListener('click', () => setTab(t.getAttribute('data-sub-type') || 'deal')));
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      launchWhatsApp();
+    });
+    openBtn?.addEventListener('click', launchWhatsApp);
+
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildPayload());
+        copyBtn.textContent = 'Copied Message + JSON!';
+        setTimeout(() => (copyBtn.textContent = 'Copy Message + JSON Snippet'), 2200);
+      } catch {
+        copyBtn.textContent = 'Select text in preview to copy';
+      }
+    });
+
+    const initialType = new URLSearchParams(window.location.search).get('type') || 'deal';
+    setTab(initialType);
+  })();
+</script>

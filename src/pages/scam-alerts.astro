@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SCAM_ALERTS,
+  SITE_CONFIG,
+  VERIFICATION_CHECKLIST,
+  getEncodedDeskNumber,
+  getScamReportMessage,
+} from '../lib/directory';
+
+const encodedDesk = getEncodedDeskNumber();
+---
+
+<BaseLayout
+  title="Adilabad Fraud & Scam Alerts — Land, 1/70 Act, Job & UPI Safety | AdilabadHub.in"
+  description="Protect yourself from fake Adilabad airport land brokers, Scheduled Area 1/70 Act plot traps, fake job registration fees, and UPI QR frauds. Includes a 5-point verification checklist."
+  canonicalPath="/scam-alerts/"
+>
+  <section class="border-b border-amber-200 bg-gradient-to-b from-amber-50 via-amber-50/40 to-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-amber-900/80">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-amber-950">Home</a></li>
+          <li aria-hidden="true" class="text-amber-500">/</li>
+          <li class="font-semibold text-amber-950">Fraud &amp; Scam Alerts</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
+            Community Safety Hub · Fraud-Free Adilabad
+          </p>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Fraud &amp; Scam Awareness Hub
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+            Before paying a token advance for land, signing a rental deposit, applying for a job, or scanning a QR code — review the most common scams targeting Adilabad residents.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:flex-row lg:shrink-0">
+          <button
+            type="button"
+            data-scam-wa-btn
+            data-desk-token={encodedDesk}
+            data-message={getScamReportMessage()}
+            class="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-amber-700"
+          >
+            Report a Scam on WhatsApp
+          </button>
+          <a
+            href="tel:1930"
+            class="inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-sm font-bold text-amber-950 transition hover:bg-amber-50"
+          >
+            Cybercrime Call: 1930
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Local Scams -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6" aria-labelledby="scams-heading">
+    <h2 id="scams-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+      Common Local Scams to Watch Out For
+    </h2>
+    <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {SCAM_ALERTS.map((scam) => (
+        <article class="flex h-full min-w-0 flex-col justify-between rounded-2xl border border-amber-200 bg-white p-6 shadow-xs">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-950">
+              {scam.severity}
+            </span>
+            <h3 class="mt-3 break-words text-xl font-extrabold leading-snug text-slate-900">
+              {scam.title}
+            </h3>
+            <p class="mt-2 break-words text-sm leading-relaxed text-slate-600">{scam.summary}</p>
+
+            <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-amber-900">
+              Warning Signs / Red Flags
+            </h4>
+            <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+              {scam.redFlags.map((flag) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true"></span>
+                  <span>{flag}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-4 rounded-xl bg-blue-50 p-3.5 text-xs leading-relaxed text-slate-800">
+              <strong>Safe Action:</strong> {scam.safeAction}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-scam-wa-btn
+            data-desk-token={encodedDesk}
+            data-message={getScamReportMessage(scam.title)}
+            class="mt-5 inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
+          >
+            Report a Similar Case →
+          </button>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Interactive 5-Point Verification Checklist -->
+  <section class="mx-auto max-w-4xl px-4 pt-14 sm:px-6" aria-labelledby="checklist-heading">
+    <div class="rounded-3xl border border-blue-200 bg-blue-50/50 p-5 sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Before You Pay Money
+          </p>
+          <h2 id="checklist-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            5-Point Verification Checklist
+          </h2>
+        </div>
+        <span id="checklist-progress" class="rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-bold text-blue-700">
+          0 / 5 checked
+        </span>
+      </div>
+
+      <ul class="mt-5 space-y-3">
+        {VERIFICATION_CHECKLIST.map((item, idx) => (
+          <li>
+            <label
+              for={item.id}
+              class="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300"
+            >
+              <input
+                id={item.id}
+                type="checkbox"
+                data-safety-check
+                class="mt-0.5 h-5 w-5 shrink-0 rounded border-blue-300 text-blue-700 focus:ring-blue-600"
+              />
+              <div>
+                <p class="text-sm font-bold text-slate-900">
+                  {idx + 1}. {item.title}
+                </p>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+              </div>
+            </label>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-blue-200 bg-white p-5 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-sm font-bold text-slate-900">Already lost money to an online/UPI scam?</p>
+          <p class="mt-0.5 text-xs text-slate-600">
+            Call <strong>1930</strong> immediately (National Cybercrime Helpline) or file online at cybercrime.gov.in. Desk: <strong>{SITE_CONFIG.submissionDisplayPhone}</strong>.
+          </p>
+        </div>
+        <a
+          href="/submit/?type=scam"
+          class="shrink-0 rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-blue-800"
+        >
+          Open Scam Report Form
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-scam-wa-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const digits = atob(btn.getAttribute('data-desk-token') || '');
+          const msg = btn.getAttribute('data-message') || 'Namaste AdilabadHub.in! I want to report a scam.';
+          window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+      });
+
+      const checks = Array.from(document.querySelectorAll('[data-safety-check]'));
+      const badge = document.getElementById('checklist-progress');
+      if (!badge || checks.length === 0) return;
+
+      const update = () => {
+        const count = checks.filter((c) => c.checked).length;
+        badge.textContent = `${count} / ${checks.length} checked`;
+        badge.classList.toggle('bg-blue-700', count === checks.length);
+        badge.classList.toggle('text-white', count === checks.length);
+        badge.classList.toggle('bg-white', count < checks.length);
+        badge.classList.toggle('text-blue-700', count < checks.length);
+      };
+
+      checks.forEach((c) => c.addEventListener('change', update));
+      update();
+    })();
+  </script>
+</BaseLayout>

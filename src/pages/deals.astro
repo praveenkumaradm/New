@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEALS, formatDealWhatsAppHref } from '../lib/directory';
+
+const localCount = DEALS.filter((d) => d.channel === 'local').length;
+const onlineCount = DEALS.filter((d) => d.channel === 'online').length;
+---
+
+<BaseLayout
+  title="Adilabad Deals — Local Shop Offers & Online Deals | AdilabadHub.in"
+  description="Browse verified local Adilabad shop deals and curated online Amazon & Flipkart offers with expiry dates, claim codes, and direct WhatsApp claiming."
+  canonicalPath="/deals/"
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-blue-700">Home</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li class="font-semibold text-blue-700">Deals &amp; Offers</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div class="max-w-3xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Local Savings &amp; Curated Picks · Adilabad
+          </p>
+          <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Adilabad Deals &amp; Online Offers
+          </h1>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Switch between verified discounts at Adilabad shops and hand-picked Amazon &amp; Flipkart deals delivering to 504001.
+          </p>
+        </div>
+
+        <a
+          href="/submit/?type=deal"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-blue-800"
+        >
+          + Post a Deal
+        </a>
+      </div>
+
+      <!-- Channel Filter Tabs -->
+      <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter deals by channel">
+        <button
+          type="button"
+          role="tab"
+          data-channel-tab="all"
+          aria-selected="true"
+          class="channel-tab-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 aria-[selected=true]:border-blue-700 aria-[selected=true]:bg-blue-700 aria-[selected=true]:text-white sm:text-sm"
+        >
+          All Deals ({DEALS.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-channel-tab="local"
+          aria-selected="false"
+          class="channel-tab-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 aria-[selected=true]:border-blue-700 aria-[selected=true]:bg-blue-700 aria-[selected=true]:text-white sm:text-sm"
+        >
+          Local Adilabad Deals ({localCount})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-channel-tab="online"
+          aria-selected="false"
+          class="channel-tab-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 aria-[selected=true]:border-blue-700 aria-[selected=true]:bg-blue-700 aria-[selected=true]:text-white sm:text-sm"
+        >
+          Online Deals (Amazon &amp; Flipkart) ({onlineCount})
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6" aria-live="polite">
+    <div id="deals-grid" class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {DEALS.map((deal) => (
+        <article
+          data-deal-card
+          data-channel={deal.channel}
+          class="card-surface flex h-full min-w-0 flex-col justify-between rounded-2xl p-5"
+        >
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-lg bg-blue-700 px-2.5 py-1 text-xs font-extrabold tracking-wide text-white">
+                {deal.discountBadge}
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span
+                  class:list={[
+                    'rounded-md px-2.5 py-1 text-[11px] font-bold',
+                    deal.channel === 'local'
+                      ? 'border border-green-200 bg-green-50 text-green-700'
+                      : 'border border-amber-200 bg-amber-50 text-amber-800',
+                  ]}
+                >
+                  {deal.channel === 'local' ? 'Local Shop' : 'Online Deal'}
+                </span>
+                <span class="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
+                  {deal.category}
+                </span>
+              </div>
+            </div>
+
+            <h2 class="mt-3.5 break-words text-lg font-extrabold leading-snug tracking-tight text-slate-900">
+              {deal.title}
+            </h2>
+            <p class="mt-1 text-xs font-semibold text-blue-700">
+              {deal.store} · {deal.area}
+            </p>
+
+            <div class="mt-3 flex flex-wrap items-baseline gap-2.5 rounded-xl bg-slate-50 px-3 py-2">
+              <span class="text-lg font-extrabold text-slate-900">{deal.offerPrice}</span>
+              <span class="text-xs font-medium text-slate-500 line-through">{deal.originalPrice}</span>
+              <span class="ml-auto text-[11px] font-bold text-blue-700">Code: {deal.claimCode}</span>
+            </div>
+
+            <p class="mt-3 break-words text-sm leading-relaxed text-slate-600">{deal.description}</p>
+          </div>
+
+          <div class="mt-5 space-y-2.5 border-t border-slate-200 pt-3.5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-semibold text-amber-800">Valid till: {deal.expiryDate}</span>
+              <a
+                href={`/update-or-remove-listing/?listing=${encodeURIComponent(`${deal.title} (${deal.id})`)}`}
+                class="text-slate-500 underline hover:text-blue-700"
+              >
+                Report expired
+              </a>
+            </div>
+            {deal.channel === 'local' && deal.whatsapp ? (
+              <a
+                href={formatDealWhatsAppHref(deal)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-green-700"
+              >
+                Claim on WhatsApp
+              </a>
+            ) : (
+              <a
+                href={deal.dealUrl ?? '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              >
+                View Deal on {deal.store} →
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.channel-tab-btn'));
+      const cards = Array.from(document.querySelectorAll('[data-deal-card]'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-channel-tab') || 'all';
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          cards.forEach((card) => {
+            const match = target === 'all' || card.getAttribute('data-channel') === target;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../lib/directory';
+---
+
+<BaseLayout
+  title="Terms & Disclaimer — Independent Civic Portal | AdilabadHub.in"
+  description="Terms of use and disclaimer for AdilabadHub.in: independent civic portal not affiliated with government/IAF, official land verification requirement, and zero-tolerance ban on job/financial scams."
+  canonicalPath="/terms-and-disclaimer/"
+>
+  <section class="border-b border-slate-200 bg-gradient-to-b from-blue-50 via-white to-slate-50">
+    <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-600">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-blue-700">Home</a></li>
+          <li aria-hidden="true" class="text-slate-400">/</li>
+          <li class="font-semibold text-blue-700">Terms &amp; Disclaimer</li>
+        </ol>
+      </nav>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Terms &amp; Disclaimer
+      </h1>
+      <p class="mt-2 text-sm text-slate-600">Last updated: December 27, 2026</p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-4xl space-y-6 px-4 pt-10 text-sm leading-relaxed text-slate-700 sm:px-6 sm:text-base">
+    <section class="card-surface rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900">1. Independent Civic Portal — Not Government / IAF Affiliated</h2>
+      <p class="mt-2">
+        <strong>{SITE_CONFIG.name}</strong> is an independent community information portal for Adilabad residents. It is <strong>not</strong> affiliated with, endorsed by, or an official publication of the Government of Telangana, the Adilabad District Collectorate, the Airports Authority of India (AAI), or the Indian Air Force (IAF).
+      </p>
+    </section>
+
+    <section class="card-surface rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900">2. Verify Property, Land &amp; 1/70 Act Records Officially</h2>
+      <p class="mt-2">
+        All airport tracker notes, notified village lists, and bypass road references are provided for general awareness only. Users must verify survey numbers, gazette notifications, Encumbrance Certificates (EC), DTCP/RERA approvals, and Scheduled Area <strong>1/70 Act</strong> restrictions directly on official Telangana Revenue portals and at the District Collectorate before paying any advance.
+      </p>
+    </section>
+
+    <section class="card-surface rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900">3. Strict Ban on Paid Job Scams &amp; Unverified Financial Links</h2>
+      <p class="mt-2">
+        Paid job registration schemes, fee-charging recruitment agents, MLM/crypto schemes, broker-masked rental listings, and unverified financial or UPI collect links are strictly prohibited on {SITE_CONFIG.name}. Any listing found demanding candidate fees or misleading residents will be permanently removed.
+      </p>
+    </section>
+
+    <section class="card-surface rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900">4. Factual Listings Only — No Public Star Ratings or Unmoderated Reviews</h2>
+      <p class="mt-2">
+        To prevent fake negative reviews, defamation disputes, and spam, {SITE_CONFIG.name} does <strong>not</strong> host public star ratings, comment threads, or unmoderated review forms. Badges displayed (such as <em>Details Verified</em>, <em>Direct Owner — Zero Brokerage</em>, and <em>Zero Job Fee</em>) reflect factual listing verification only.
+      </p>
+    </section>
+
+    <section class="card-surface rounded-2xl p-6">
+      <h2 class="text-xl font-bold text-slate-900">5. Emergency Numbers &amp; Accuracy</h2>
+      <p class="mt-2">
+        For life-threatening emergencies, always dial official toll-free numbers <strong>108</strong> or <strong>112</strong> directly. While our moderation desk reviews submissions manually, users should independently confirm hours, stock, pricing, and emergency availability directly with the provider.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

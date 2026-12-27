@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Friendly Civic Blue & Soft Slate Brand System */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-border-soft: #e2e8f0;
+
+  /* Emergency SOS Red Accent (reserved strictly for Emergency SOS) */
+  --color-sos-950: #450a0a;
+  --color-sos-900: #7f1d1d;
+  --color-sos-800: #b91c1c;
+  --color-sos-700: #dc2626;
+  --color-sos-600: #dc2626;
+  --color-sos-200: #fecaca;
+  --color-sos-100: #fee2e2;
+  --color-sos-50: #fef2f2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp elevated white cards on soft slate surfaces */
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card-surface:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 10px 24px -12px rgba(29, 78, 216, 0.16);
+}
+
+/* Smooth details accordion */
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-chevron {
+  transition: transform 180ms ease;
+}

@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AIRPORT_PROJECT, SITE_CONFIG, buildFaqJsonLd } from '../lib/directory';
+
+const canonicalPath = '/adilabad-airport-updates/';
+const pageUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const faqJsonLd = buildFaqJsonLd(pageUrl);
+
+const keySpecs = [
+  {
+    label: 'Total Project Area',
+    value: AIRPORT_PROJECT.totalAcres,
+    detail: 'Notified expansion footprint across 7 revenue villages',
+    tone: 'emerald',
+  },
+  {
+    label: 'Proposed Runway',
+    value: AIRPORT_PROJECT.runwayLength,
+    detail: 'All-weather airside strip planned for IAF & regional readiness',
+    tone: 'emerald',
+  },
+  {
+    label: 'Estimated Budget',
+    value: AIRPORT_PROJECT.estimatedBudget,
+    detail: 'Tracked project outlay for land, runway & base works',
+    tone: 'amber',
+  },
+  {
+    label: 'Notified Villages',
+    value: '7 Villages',
+    detail: 'Including Kachkanti terminus & Adilabad Village edge',
+    tone: 'amber',
+  },
+];
+---
+
+<BaseLayout
+  title="Adilabad Airport & IAF Base Tracker — 2,009.23 Acres, Runway & Villages | AdilabadHub.in"
+  description="Track the Adilabad Airport & IAF Base project: 2,009.23-acre footprint, 9,000-ft runway, ₹2,278.14 Cr budget, 7 notified villages, and the 66-ft Bangariguda–Kachkanti bypass road."
+  canonicalPath={canonicalPath}
+  structuredData={faqJsonLd}
+>
+  <!-- Editorial Hero -->
+  <section class="border-b border-amber-200 bg-gradient-to-b from-amber-50/90 via-amber-50/40 to-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-amber-900/80">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/" class="hover:text-amber-950">Home</a></li>
+          <li aria-hidden="true" class="text-amber-500">/</li>
+          <li class="font-semibold text-amber-950">Adilabad Airport &amp; IAF Base Tracker</li>
+        </ol>
+      </nav>
+
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900">
+            <svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-amber-600" fill="currentColor" aria-hidden="true">
+              <path d="M10.894 2.553a1 1 0 0 0-1.788 0l-7 14a1 1 0 0 0 1.169 1.409l5-1.429A1 1 0 0 0 9 15.571V11a1 1 0 1 1 2 0v4.571a1 1 0 0 0 .725.962l5 1.428a1 1 0 0 0 1.17-1.408l-7-14Z" />
+            </svg>
+            Infrastructure Watch · Telangana
+          </p>
+          <h1 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+            Adilabad Airport &amp; IAF Base Project Tracker
+          </h1>
+          <p class="mt-3 text-base leading-relaxed text-slate-700">
+            A clear, mobile-first public summary covering the <strong>2,009.23-acre</strong> airfield project, <strong>9,000-ft runway</strong>, <strong>₹2,278.14 Cr budget</strong>, <strong>7 notified villages</strong>, and the <strong>66-ft Bangariguda–Kachkanti bypass road</strong>.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href="#notified-villages"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+            >
+              See 7 Notified Villages
+            </a>
+            <a
+              href="#bypass-road"
+              class="inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-sm font-semibold text-amber-950 transition hover:bg-amber-50"
+            >
+              66-ft Bypass Road Details
+            </a>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
+            <img
+              src="/images/adilabad-airport-concept.jpg"
+              alt="Illustrative aerial concept of a regional airport runway across green Telangana plains"
+              width="1280"
+              height="720"
+              class="aspect-video w-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="mt-2 text-right text-[11px] text-slate-500">
+            Illustrative concept visual representing regional airfield planning (not an actual site photograph).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Specs Grid -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6" aria-labelledby="specs-heading">
+    <h2 id="specs-heading" class="sr-only">Core project specifications</h2>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {keySpecs.map((spec) => (
+        <div
+          class:list={[
+            'rounded-2xl border p-5 shadow-xs',
+            spec.tone === 'amber'
+              ? 'border-amber-200 bg-amber-50/70'
+              : 'border-slate-200 bg-white',
+          ]}
+        >
+          <p
+            class:list={[
+              'text-xs font-bold uppercase tracking-wider',
+              spec.tone === 'amber' ? 'text-amber-900' : 'text-blue-700',
+            ]}
+          >
+            {spec.label}
+          </p>
+          <p class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[1.7rem]">
+            {spec.value}
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{spec.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 66-ft Bangariguda-Kachkanti Bypass Road Section -->
+  <section id="bypass-road" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="bypass-heading">
+    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Surface Connectivity Link
+          </p>
+          <h2 id="bypass-heading" class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            66-ft Bangariguda–Kachkanti Bypass Road
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            To maintain uninterrupted road access between Adilabad town and surrounding revenue villages around the expanded 2,009.23-acre perimeter, a <strong>66-ft wide bypass corridor</strong> links <strong>Bangariguda</strong> directly toward <strong>Kachkanti</strong>.
+          </p>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-600"></span>
+              <span><strong>Corridor width:</strong> 66 feet (planned bypass alignment)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-600"></span>
+              <span><strong>Key endpoints:</strong> Bangariguda feeder junction to Kachkanti village road</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-600"></span>
+              <span><strong>Local impact:</strong> Stronger logistics access for construction suppliers and electrical/plumbing services in Bangariguda.</span>
+            </li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href="/areas/bangariguda/"
+              class="inline-flex items-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+            >
+              Browse Bangariguda Services
+            </a>
+            <a
+              href="/services/hardware-construction/"
+              class="inline-flex items-center rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+            >
+              Hardware &amp; Construction Dealers
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean schematic SVG diagram -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+              Schematic Alignment Overview
+            </p>
+            <svg viewBox="0 0 560 220" class="h-auto w-full" role="img" aria-label="Schematic diagram showing the 66-ft Bangariguda to Kachkanti bypass road skirting the 2,009.23-acre Adilabad Airport and 9,000-ft runway">
+              <!-- Airfield zone -->
+              <rect x="135" y="28" width="290" height="106" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="280" y="56" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Adilabad Airport &amp; IAF Base (2,009.23 Acres)</text>
+              <!-- Runway strip -->
+              <rect x="165" y="74" width="230" height="22" rx="4" fill="#1e3a8a" />
+              <line x1="178" y1="85" x2="382" y2="85" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 8" />
+              <text x="280" y="116" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">9,000-ft Proposed Runway</text>
+
+              <!-- 66-ft bypass road curve -->
+              <path d="M58 176 L145 176 Q280 176 415 176 L502 176" fill="none" stroke="#d97706" stroke-width="10" stroke-linecap="round" />
+              <path d="M58 176 L502 176" fill="none" stroke="#fffbeb" stroke-width="1.5" stroke-dasharray="8 7" />
+
+              <!-- Endpoints -->
+              <circle cx="58" cy="176" r="10" fill="#1e3a8a" stroke="#ffffff" stroke-width="3" />
+              <text x="58" y="206" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Bangariguda</text>
+
+              <circle cx="502" cy="176" r="10" fill="#b45309" stroke="#ffffff" stroke-width="3" />
+              <text x="502" y="206" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Kachkanti</text>
+
+              <!-- Label on bypass -->
+              <rect x="172" y="146" width="216" height="21" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+              <text x="280" y="160" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">66-ft Bangariguda–Kachkanti Bypass</text>
+            </svg>
+            <p class="mt-2 text-center text-[11px] text-slate-500">
+              Not to scale. Illustrative corridor schematic for quick reference only.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Notified Villages Table -->
+  <section id="notified-villages" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6" aria-labelledby="villages-heading">
+    <div class="max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+        Land Notification Tracker
+      </p>
+      <h2 id="villages-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        7 Notified Villages in the Project Footprint
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        Summary of the seven revenue villages included in the 2,009.23-acre Adilabad Airport &amp; IAF Base notification scope.
+      </p>
+    </div>
+
+    <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[540px] border-collapse text-left text-sm">
+          <thead class="bg-slate-900 text-xs uppercase tracking-wider text-slate-100">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 font-semibold">#</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">Notified Village</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">Project Role</th>
+              <th scope="col" class="px-5 py-3.5 font-semibold">Planning Focus</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {AIRPORT_PROJECT.villages.map((village, idx) => (
+              <tr class="transition hover:bg-blue-50/50">
+                <td class="whitespace-nowrap px-5 py-4 font-semibold text-blue-700">{idx + 1}</td>
+                <td class="whitespace-nowrap px-5 py-4 font-bold text-slate-900">
+                  {village.name}
+                </td>
+                <td class="px-5 py-4 text-slate-700">{village.role}</td>
+                <td class="px-5 py-4 text-slate-600">{village.focus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs leading-relaxed text-amber-950 sm:text-sm">
+      <strong>Verification Note:</strong> AdilabadHub.in is an independent community portal and project tracker. Please confirm exact survey numbers, gazette updates, land-acquisition schedules, and bypass alignments directly with the <strong>Adilabad District Collectorate</strong> and <strong>Telangana Revenue Department</strong>. Beware of fake brokers promising airport-facing approved plots — <a href="/scam-alerts/" class="font-bold underline hover:text-amber-800">read our Scam Alerts →</a>
+    </div>
+  </section>
+
+  <!-- FAQ Section (matches FAQPage JSON-LD word-for-word) -->
+  <section id="faq" class="mx-auto max-w-4xl px-4 pt-14 sm:px-6" aria-labelledby="faq-heading">
+    <div class="text-center">
+      <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+        Common Questions
+      </p>
+      <h2 id="faq-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        Adilabad Airport Project FAQs
+      </h2>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      {AIRPORT_PROJECT.faqs.map((faq, idx) => (
+        <details
+          open={idx === 0}
+          class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition open:border-blue-300"
+        >
+          <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-bold text-slate-900">
+            <span>{faq.question}</span>
+            <svg
+              viewBox="0 0 20 20"
+              class="faq-chevron h-5 w-5 shrink-0 text-blue-600"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
